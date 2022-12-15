@@ -1,0 +1,55 @@
+# Dependencias
+node_modules/
+.pnp
+.pnp.js
+
+# Builds
+build/
+dist/
+out/
+.next/
+web-build/
+*.tsbuildinfo
+
+# Secretos — nunca versionar
+.env
+.env.*
+!.env.example
+
+# Almacenamiento en runtime (subidas de usuario)
+altfast/server/storage/*
+!altfast/server/storage/.gitkeep
+sidenoon/process-server/media/uploads/*
+!sidenoon/process-server/media/uploads/.gitkeep
+
+# Herramientas y SO
+.vercel
+.expo/
+.expo-shared/
+coverage/
+.DS_Store
+Thumbs.db
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---------------------------------------------------------------------------
+# Notas de trabajo, briefs internos y material de negocio.
+# Se quedan en el disco pero fuera del repositorio: no aportan al proyecto y
+# varios contienen comunicación interna o know-how del producto.
+# ---------------------------------------------------------------------------
+work_resume.md
+prompt.md
+blog-writer-agent-brief.md
+pirinai/docs/
+pirinai/skills/
+pirinai/.agents/
+pirinai/.claude/
+pirinai/.cursor/
+pirinai/app/academia-site/venta/CHANGELOG.md
+
+# Clave de verificación de IndexNow (permite enviar URLs en nombre del dominio)
+pirinai/public/*.txt
+!pirinai/public/robots.txt
+pirinai/skills-lock.json

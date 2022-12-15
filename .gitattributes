@@ -1,0 +1,20 @@
+# Normaliza los finales de línea: LF en el repositorio, nativos en el working tree.
+* text=auto eol=lf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.mp4 binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.ico binary
+
+# Ficheros generados: no cuentan en las estadísticas de lenguaje ni en los diffs
+*.lock          linguist-generated
+package-lock.json linguist-generated
+pnpm-lock.yaml  linguist-generated
