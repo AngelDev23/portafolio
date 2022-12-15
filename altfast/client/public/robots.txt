@@ -1,0 +1,10 @@
+# Block all crawlers
+User-agent: *
+Disallow: /panel
+Disallow: /admin
+Disallow: /verification
+Disallow: /changepassword
+
+# Allow all crawlers
+User-agent: *
+Allow: /
