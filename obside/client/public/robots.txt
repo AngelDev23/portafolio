@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /profile
+Disallow: /chat
+Disallow: /recoverpassword
+Disallow: /changepassword
+Disallow: /verification
+
+User-agent: *
+Allow: /
+
+Sitemap: https://obside.net/sitemap.xml

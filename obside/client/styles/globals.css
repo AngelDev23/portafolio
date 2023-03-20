@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .button {
+    @apply flex justify-center items-center space-x-2 px-3 py-2 rounded-md bg-default hover:bg-default-300 shadow-inner duration-300;
+  }
+}
+
+body {
+  background: #f0f2f5;
+  font-family: "Ubuntu";
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f0f2f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: black;
+  border-radius: 0.125rem;
+}
+
+img {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+}
+
+#private-messages::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}

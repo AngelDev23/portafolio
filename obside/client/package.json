@@ -1,0 +1,43 @@
+{
+  "name": "obside-client",
+  "version": "1.0.0",
+  "description": "Frontend Next.js de Obside: chat en tiempo real por salas.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "next",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@fontsource/ubuntu": "^4.5.11",
+    "@tailwindcss/line-clamp": "^0.4.2",
+    "axios": "^0.27.2",
+    "formik": "^2.2.9",
+    "framer-motion": "^10.3.2",
+    "next": "^13.2.4",
+    "random-number": "^0.0.9",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^4.8.0",
+    "react-redux": "^8.0.5",
+    "react-transition-group": "^4.4.5",
+    "redux": "^4.2.1",
+    "redux-devtools-extension": "^2.13.8",
+    "redux-thunk": "^2.4.2",
+    "socket.io-client": "^4.6.1",
+    "uuidv4": "^6.2.13",
+    "yup": "^1.0.2"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.14",
+    "eslint": "8.36.0",
+    "eslint-config-next": "13.2.4",
+    "postcss": "^8.4.21",
+    "tailwindcss": "^3.2.7"
+  }
+}

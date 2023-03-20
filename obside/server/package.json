@@ -1,0 +1,42 @@
+{
+  "name": "obside-server",
+  "version": "1.0.0",
+  "description": "API REST + Socket.IO de Obside (Express, MongoDB, JWT).",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "npm run build && node -r dotenv/config build/index.js",
+    "dev": "nodemon src/index.js --exec babel-node -r dotenv/config",
+    "build": "babel src -d build"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "binary-type": "^1.3.1",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "express-fileupload": "^1.4.0",
+    "jsonwebtoken": "^9.0.0",
+    "mongoose": "^7.0.2",
+    "nodemailer": "^6.9.1",
+    "passport": "^0.6.0",
+    "passport-jwt": "^4.0.1",
+    "passport-jwt.socketio": "^0.1.1",
+    "randomatic": "^3.1.1",
+    "socket.io": "^4.6.1",
+    "uuid": "^9.0.0",
+    "validator": "^13.9.0"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.21.0",
+    "@babel/core": "^7.21.3",
+    "@babel/node": "^7.20.7",
+    "@babel/plugin-transform-runtime": "^7.21.0",
+    "@babel/preset-env": "^7.20.2",
+    "nodemon": "^2.0.21"
+  },
+  "main": "src/index.js",
+  "author": "zAngelDEV"
+}
