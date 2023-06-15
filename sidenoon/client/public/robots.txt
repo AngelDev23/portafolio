@@ -1,0 +1,8 @@
+# Block all crawlers for /profile and /admin
+User-agent: *
+Disallow: /profile
+Disallow: /admin
+
+# Allow all crawlers
+User-agent: *
+Allow: /

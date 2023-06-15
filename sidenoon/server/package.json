@@ -1,0 +1,46 @@
+{
+  "name": "sidenoon-server",
+  "version": "1.0.0",
+  "description": "API REST + Socket.IO de Sidenoon (Express, MongoDB, S3).",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "npm run build && node -r dotenv/config build/index.js",
+    "dev": "nodemon src/index.js --exec babel-node -r dotenv/config",
+    "build": "babel src -d build"
+  },
+  "dependencies": {
+    "aws-sdk": "^2.1230.0",
+    "axios": "^0.27.2",
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.0.2",
+    "express": "^4.18.1",
+    "express-fileupload": "^1.4.0",
+    "form-data": "^4.0.0",
+    "googleapis": "^114.0.0",
+    "jsonwebtoken": "^8.5.1",
+    "mongoose": "^6.6.0",
+    "nodemailer": "^6.7.8",
+    "passport": "^0.6.0",
+    "passport-jwt": "^4.0.0",
+    "randomatic": "^3.1.1",
+    "socket.io": "^4.5.2",
+    "socket.io-client": "^4.5.2",
+    "uuid": "^9.0.0",
+    "validator": "^13.7.0"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.18.10",
+    "@babel/core": "^7.19.0",
+    "@babel/node": "^7.18.10",
+    "@babel/preset-env": "^7.19.0",
+    "@types/express-fileupload": "^1.4.1",
+    "cors": "^2.8.5",
+    "nodemon": "^2.0.19"
+  },
+  "main": "src/index.js",
+  "author": "zAngelDEV"
+}
