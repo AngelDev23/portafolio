@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 04 — Flujo Completo Paso a Paso | Geniallabs Dojo</title>
+<style>
+  :root {
+    --negro: #0f0f0f; --gris-oscuro: #1a1a1a; --gris: #2a2a2a; --gris-borde: #333;
+    --blanco: #f0f0f0; --blanco-suave: #aaaaaa; --amarillo: #f5c518; --verde: #00c97a;
+    --rojo: #ff4545; --azul: #4dabf7; --morado: #cc5de8; --naranja: #ff922b;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--negro); color: var(--blanco); font-family: var(--font); line-height: 1.7; }
+
+  .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border-bottom: 2px solid var(--amarillo); padding: 50px 40px 36px; text-align: center; }
+  .nav-back { display: inline-block; margin-bottom: 16px; color: var(--amarillo); text-decoration: none; font-size: 0.82rem; font-weight: 700; }
+  .hero .badge { display: inline-block; background: var(--amarillo); color: var(--negro); font-weight: 800; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+  .hero h1 { font-size: 2.2rem; font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+  .hero h1 span { color: var(--amarillo); }
+  .hero .subtitle { color: var(--blanco-suave); font-size: 1rem; max-width: 600px; margin: 0 auto; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 44px 0; border-bottom: 1px solid var(--gris-borde); }
+  h2 { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  h2::after { content: ''; flex: 1; height: 1px; background: var(--gris-borde); }
+  h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; margin-top: 22px; }
+  p { color: var(--blanco-suave); font-size: 0.92rem; margin-bottom: 14px; }
+  strong { color: var(--blanco); }
+
+  .intro-box { background: linear-gradient(135deg, rgba(245,197,24,0.08), rgba(77,171,247,0.06)); border: 1px solid rgba(245,197,24,0.25); border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .intro-box .objetivo-label { font-size: 0.65rem; font-weight: 900; color: var(--amarillo); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+  .intro-box p { color: var(--blanco); font-size: 0.94rem; }
+
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: flex; gap: 0; position: relative; }
+  .step-left { display: flex; flex-direction: column; align-items: center; width: 50px; flex-shrink: 0; }
+  .step-num { width: 36px; height: 36px; border-radius: 50%; background: var(--amarillo); color: var(--negro); font-weight: 900; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; z-index: 1; }
+  .step-line { width: 2px; background: var(--gris-borde); flex: 1; margin: 4px 0; }
+  .step:last-child .step-line { display: none; }
+  .step-body { flex: 1; padding: 0 0 36px 20px; }
+  .step-herramienta { display: inline-block; background: var(--gris); border: 1px solid var(--gris-borde); border-radius: 6px; padding: 3px 10px; font-size: 0.75rem; color: var(--azul); font-weight: 700; margin-bottom: 10px; }
+
+  .prompt-box { background: #0d1117; border: 1px solid #30363d; border-left: 3px solid var(--verde); border-radius: 8px; padding: 16px; margin: 12px 0; }
+  .prompt-label { font-size: 0.65rem; font-weight: 700; color: var(--verde); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+  .prompt-box pre { font-family: 'Consolas', 'Monaco', monospace; font-size: 0.82rem; color: #e6edf3; white-space: pre-wrap; word-break: break-word; line-height: 1.5; }
+  .prompt-nota { font-size: 0.78rem; color: var(--naranja); margin-top: 10px; padding-top: 10px; border-top: 1px solid #30363d; }
+
+  .produccion-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+  @media (max-width: 500px) { .produccion-grid { grid-template-columns: 1fr 1fr; } }
+  .dato { background: var(--gris-oscuro); border: 1px solid var(--gris-borde); border-radius: 8px; padding: 12px; text-align: center; }
+  .dato .ico { font-size: 1.1rem; margin-bottom: 4px; }
+  .dato .val { display: block; font-size: 1.2rem; font-weight: 900; }
+  .dato .lbl { font-size: 0.65rem; color: var(--blanco-suave); text-transform: uppercase; letter-spacing: 1px; }
+  .dato.creditos .val { color: var(--amarillo); }
+  .dato.tiempo .val { color: var(--azul); }
+  .dato.iteraciones .val { color: var(--morado); }
+
+  .img-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  @media (max-width: 600px) { .img-2col { grid-template-columns: 1fr; } }
+  .img-card { border-radius: 8px; overflow: hidden; background: var(--gris); border: 1px solid var(--gris-borde); }
+  .img-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+  .img-card .img-label { font-size: 0.72rem; color: var(--blanco-suave); padding: 8px 10px; }
+
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 600px) { .vs-grid { grid-template-columns: 1fr; } }
+  .novato-box { background: rgba(255,69,69,0.08); border: 1px solid rgba(255,69,69,0.3); border-radius: 10px; padding: 18px; }
+  .experto-box { background: rgba(0,201,122,0.08); border: 1px solid rgba(0,201,122,0.3); border-radius: 10px; padding: 18px; }
+  .vs-label { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .novato-box .vs-label { color: var(--rojo); }
+  .experto-box .vs-label { color: var(--verde); }
+  .vs-content { font-size: 0.88rem; color: var(--blanco-suave); line-height: 1.5; }
+
+  .trucos-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+  .truco { display: flex; gap: 12px; align-items: flex-start; background: var(--gris-oscuro); border-radius: 8px; padding: 12px 14px; border-left: 3px solid var(--amarillo); }
+  .truco-ico { font-size: 1.1rem; flex-shrink: 0; }
+  .truco-txt { font-size: 0.88rem; color: var(--blanco-suave); }
+  .truco-txt strong { color: var(--blanco); display: block; margin-bottom: 2px; }
+
+  .resultado-box { background: linear-gradient(135deg, rgba(0,201,122,0.1), rgba(77,171,247,0.06)); border: 1px solid rgba(0,201,122,0.3); border-radius: 12px; padding: 24px; margin: 20px 0; text-align: center; }
+  .resultado-box .r-icon { font-size: 2.5rem; margin-bottom: 10px; }
+  .resultado-box .r-titulo { font-size: 1.1rem; font-weight: 900; color: var(--verde); margin-bottom: 8px; }
+  .resultado-box p { color: var(--blanco-suave); font-size: 0.88rem; margin: 0; }
+
+  .ampliacion { background: var(--gris-oscuro); border: 1px solid var(--gris-borde); border-radius: 12px; padding: 24px; margin-top: 24px; }
+  .amp-label { font-size: 0.65rem; font-weight: 900; color: var(--morado); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+  .amp-label span { background: var(--morado); color: white; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+  .checklist li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; color: var(--blanco-suave); }
+  .checklist li::before { content: '✅'; flex-shrink: 0; }
+
+  .param-img { width: 100%; max-width: 400px; border-radius: 10px; border: 1px solid var(--gris-borde); display: block; margin: 12px auto; }
+
+  footer { text-align: center; padding: 40px 24px; color: var(--blanco-suave); font-size: 0.8rem; }
+  footer strong { color: var(--amarillo); }
+  .nav-modulos { display: flex; justify-content: space-between; padding: 30px 0; }
+  .nav-modulos a { color: var(--amarillo); text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="nav-back" href="index.html">← Volver al índice</a>
+  <div class="badge">🥋 Módulo 04 de 04</div>
+  <h1>Flujo Completo:<br><span>Del Personaje al Vídeo</span></h1>
+  <p class="subtitle">El proceso real, paso a paso, con los prompts exactos y parámetros usados. Esto es lo que produce resultados.</p>
+</div>
+
+<div class="container">
+
+<section>
+  <div class="intro-box">
+    <div class="objetivo-label">🎯 Lo que vas a aprender</div>
+    <p>El flujo completo del proyecto Victoria: desde elegir la escena hasta obtener el clip final. Con los prompts reales, las capturas reales, y los parámetros que funcionaron.</p>
+  </div>
+</section>
+
+<section>
+  <h2>🎬 El Flujo Paso a Paso</h2>
+
+  <div class="steps">
+
+    <!-- PASO 1 -->
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">1</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-herramienta">🧠 Planificación</div>
+        <h3>Define la escena objetivo</h3>
+        <p>Antes de abrir cualquier herramienta, decide qué quieres conseguir. En este caso: <strong>el personaje Victoria haciendo la pose de victoria</strong> — brazos levantados, gesto de paz, expresión feliz.</p>
+        <p>Este objetivo define todo lo que sigue: qué frame es el "final" (la pose de victoria), qué frame es el "inicial" (la posición de reposo), y qué animación necesitas (movimiento de brazos hacia arriba).</p>
+      </div>
+    </div>
+
+    <!-- PASO 2 -->
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">2</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-herramienta">🖼️ Preparación del entorno</div>
+        <h3>Elige o crea el fondo</h3>
+        <p>Buscamos o creamos un fondo adecuado para la escena. Nano Banana Pro puede crear uno desde cero o podemos usar una captura existente. El fondo tiene que tener la iluminación y el encuadre correcto para el personaje que vamos a insertar.</p>
+        <img src="assets/Screen_Shot_26-02-2026_at_7.55.png" alt="Fondo elegido para la escena" style="width:100%;max-width:300px;border-radius:8px;border:1px solid var(--gris-borde);margin:10px 0;display:block;">
+        <p style="font-size:0.78rem;color:var(--blanco-suave);">📸 El fondo elegido para la escena del proyecto Victoria</p>
+      </div>
+    </div>
+
+    <!-- PASO 3 -->
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">3</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-herramienta">🎨 Nano Banana Pro</div>
+        <h3>Crear el Frame FINAL primero</h3>
+        <p>Este es el paso más importante y el más contraintuitivo. <strong>Crea primero el frame de llegada</strong> — la pose de victoria. Es el frame más "difícil" (pose específica, expresión específica, integración exacta con el fondo). Se crea primero porque es el que define la calidad del resultado.</p>
+
+        <div class="prompt-box">
+          <div class="prompt-label">📝 Prompt real — Frame FINAL (Victoria Frame 2)</div>
+          <pre>insertar personaje 3D stylized basado en model sheet, mantener EXACTAMENTE proporciones, rostro, peinado, colores y diseño original, ojos grandes verdes, pelo rosa con volumen definido y mechones suaves, diadema azul, capa rosa con tela suave, ropa con materiales definidos (fabric cloth, soft leather, matte finish)
+
+NO modificar el fondo, mantener EXACTAMENTE la imagen de fondo original, misma composición, mismo encuadre vertical, misma iluminación base, no alterar posición de cámara ni elementos del entorno
+
+personaje centrado sobre superficie coherente con el entorno, integración realista con contact shadows y ambient occlusion, escala correcta respecto al entorno
+
+pose de victoria, brazos levantados haciendo gesto de paz con ambas manos, expresión facial feliz con sonrisa amplia, ojos abiertos con brillo
+
+iluminación cinematográfica coherente con el fondo, warm key light, soft global illumination, bounce light, rim light en contorno del pelo y orejas, subsurface scattering en piel (SSS), reflejos suaves en materiales, coherencia total con la luz existente
+
+render 3D de alta calidad, ultra detailed, clean geometry, no artifacts, no deformation, no extra fingers, consistent character design, physically based rendering (PBR), cinematic quality</pre>
+          <div class="prompt-nota">⚠️ Entradas: fondo + hoja de personaje como imágenes de referencia</div>
+        </div>
+
+        <img src="assets/Victoria_Frame_2.webp" alt="Victoria Frame 2 — Pose de victoria" style="width:100%;max-width:280px;border-radius:8px;border:1px solid var(--gris-borde);margin:10px 0;display:block;">
+        <p style="font-size:0.78rem;color:var(--blanco-suave);">📸 El frame final resultante — pose de victoria</p>
+      </div>
+    </div>
+
+    <!-- PASO 4 -->
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">4</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-herramienta">🎨 Nano Banana Pro</div>
+        <h3>Crear el Frame INICIAL</h3>
+        <p>Con el frame final ya listo, generar el inicial es mucho más simple. Solo pedimos que el personaje esté <strong>en la misma posición pero con brazos abajo y expresión neutra</strong>. El prompt es ultra sencillo porque partimos del resultado conocido.</p>
+
+        <div class="prompt-box">
+          <div class="prompt-label">📝 Prompt real — Frame INICIAL (Victoria Frame 1)</div>
+          <pre>personaje en la misma posición anterior, brazos abajo relajados, expresión neutra, mantener diseño y fondo exactamente igual</pre>
+          <div class="prompt-nota">💡 NOTA: se dio como entrada tanto el frame con la pose de victoria como la hoja de personaje. Prompt simple que funcionó bien. Si hubiera fallado, se habría pulido y especificado más.</div>
+        </div>
+
+        <img src="assets/Victoria_Frame_1.webp" alt="Victoria Frame 1 — Posición neutra" style="width:100%;max-width:280px;border-radius:8px;border:1px solid var(--gris-borde);margin:10px 0;display:block;">
+        <p style="font-size:0.78rem;color:var(--blanco-suave);">📸 El frame inicial — posición neutra con brazos abajo</p>
+      </div>
+    </div>
+
+    <!-- PASO 5 -->
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">5</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-herramienta">🎬 Kling AI 3.0</div>
+        <h3>Configurar Kling Frames</h3>
+        <p>Abrimos Kling, vamos a Generate y nos aparece la interfaz esperando el frame inicial. Añadimos el frame inicial → luego el frame final. Kling está listo para interpolar el movimiento entre ambos.</p>
+
+        <div class="img-2col">
+          <div class="img-card">
+            <img src="assets/Screen_Shot_30-03-2026_at_11.05.png" alt="Kling interfaz — frame inicial">
+            <div class="img-label">Kling esperando frame inicial</div>
+          </div>
+          <div class="img-card">
+            <img src="assets/Screen_Shot_30-03-2026_at_11.05_-_3.png" alt="Kling con frame final añadido">
+            <div class="img-label">Frame final añadido — modo Frames completo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASO 6 -->
+    <div class="step">
+      <div class="step-left">
+        <div class="step-num">6</div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step-body">
+        <div class="step-herramienta">⚙️ Parámetros de generación</div>
+        <h3>Elegir duración, calidad y cantidad de clips</h3>
+        <p>Antes de generar, configuramos los parámetros. La recomendación de usuarios avanzados es siempre <strong>pedir 2 generaciones</strong>.</p>
+
+        <img src="assets/Screen_Shot_30-03-2026_at_11.06.png" alt="Parámetros de generación Kling" class="param-img">
+
+        <div class="produccion-grid">
+          <div class="dato creditos">
+            <div class="ico">⏱</div>
+            <span class="val">Duración</span>
+            <span class="lbl">5-10 segundos</span>
+          </div>
+          <div class="dato tiempo">
+            <div class="ico">🎯</div>
+            <span class="val">Calidad</span>
+            <span class="lbl">4K / Alta</span>
+          </div>
+          <div class="dato iteraciones">
+            <div class="ico">🔄</div>
+            <span class="val">2 clips</span>
+            <span class="lbl">En paralelo</span>
+          </div>
+        </div>
+
+        <div class="vs-grid">
+          <div class="novato-box">
+            <div class="vs-label">❌ Error del novato</div>
+            <div class="vs-content">Pedir solo 1 generación para "ahorrar créditos". Si no sale bien, tienes que volver a esperar. Y si sale bien pero hay una parte mala en el medio, no tienes alternativa de donde extraer esa parte.</div>
+          </div>
+          <div class="experto-box">
+            <div class="vs-label">✅ Actúa como experto</div>
+            <div class="vs-content">Pide siempre 2 generaciones. El tiempo transcurre en paralelo — esperas lo mismo que 1. Tienes dos opciones para elegir, o puedes cortar y pegar las partes usables de ambas en Premiere Pro / DaVinci.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /steps -->
+</section>
+
+<section>
+  <h2>🏆 El Resultado Final</h2>
+  <div class="resultado-box">
+    <div class="r-icon">🎬</div>
+    <div class="r-titulo">victoria_video.mp4</div>
+    <p>Vídeo controlado de alta calidad: el personaje Victoria va de posición neutra a pose de victoria. Mismo personaje, mismos materiales, misma iluminación, movimiento fluido. Exactamente lo que se definió en los frames de referencia.</p>
+  </div>
+  <p>Este es el resultado del sistema: <strong>"vídeos controlados de alta calidad usando Nano Banana Pro y Kling AI"</strong> — en palabras del propio autor del hilo.</p>
+</section>
+
+<section>
+  <h2>💡 Trucos Finales del Flujo</h2>
+  <div class="trucos-list">
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>La hoja de personaje es permanente</strong>Desde que la generas, la hoja de personaje va como entrada de imagen en TODOS los prompts de Nano Banana Pro. No la pierdas y no trabajes sin ella.</div>
+    </div>
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>Frame final primero — siempre</strong>El frame final es el más importante y el que más trabajo requiere. Si lo creas bien, el inicial es trivial. Al revés no funciona igual de bien.</div>
+    </div>
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>Prompt simple para el frame inicial</strong>Si el frame final ya está bien definido, el inicial solo necesita instrucciones mínimas de diferencia. Menos descripción = menos margen de error.</div>
+    </div>
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>Premiere Pro / DaVinci como paso final</strong>Los clips de Kling se ensamblan en edición de vídeo. Puedes combinar fragmentos de las 2 generaciones para obtener el clip perfecto.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🚀 Ampliación Técnica — El Flujo en Escala</h2>
+  <div class="ampliacion">
+    <div class="amp-label"><span>+</span>Cómo escalar este flujo para producción real</div>
+
+    <h3>De un clip a una secuencia completa</h3>
+    <p>El flujo que hemos visto produce <strong>un clip de 5-10 segundos</strong>. Para producir un cortometraje o un contenido de minutos, se aplica el mismo flujo repetidamente: cada clip empieza donde terminó el anterior, usando el último frame del clip anterior como frame inicial del siguiente. Esta técnica se llama <strong>frame chaining</strong>.</p>
+
+    <h3>Gestión de la continuidad visual</h3>
+    <p>El mayor riesgo al encadenar clips es la pérdida de continuidad. Técnicas para mantenerla:</p>
+    <ul class="checklist">
+      <li>Usa siempre el último frame exportado del clip anterior como frame inicial del siguiente</li>
+      <li>Mantén exactamente la misma hoja de personaje en todos los clips del proyecto</li>
+      <li>Si hay un cambio de escena (diferente fondo), crea primero el frame de transición</li>
+      <li>Guarda un "kit de activos" del proyecto: hoja de personaje + fondos + frames de referencia</li>
+    </ul>
+
+    <h3>Organización del proyecto</h3>
+    <p>Para proyectos de más de 5-10 clips, es fundamental organizarse desde el principio. Una carpeta por escena, con subcarpetas para frames de referencia, clips generados y versiones finales. El tiempo que se invierte en organización inicial se recupera multiplicado en producción.</p>
+
+    <h3>Costes reales a tener en cuenta</h3>
+    <p>Cada generación en Kling consume créditos según la duración y calidad elegidas. Para producción seria, un suscripción de pago a Kling es más eficiente que los créditos de pago por uso. Nano Banana Pro (Google Gemini) tiene cuota gratuita generosa para empezar. El coste total de un proyecto de 1-2 minutos de vídeo acabado está en el rango de 100-500 créditos dependiendo de las iteraciones necesarias.</p>
+
+    <h3>✅ Checklist del Flujo Completo</h3>
+    <ul class="checklist">
+      <li>Tengo la hoja de personaje generada y guardada</li>
+      <li>He definido la escena objetivo (qué sucede, de dónde a dónde)</li>
+      <li>He elegido o creado el fondo con la iluminación correcta</li>
+      <li>He creado el frame FINAL primero (la pose/posición de llegada)</li>
+      <li>He creado el frame INICIAL usando el final como referencia</li>
+      <li>He verificado que ambos frames son coherentes (mismo personaje, misma iluminación, mismo fondo)</li>
+      <li>He configurado Kling con frame inicial + frame final</li>
+      <li>He pedido 2 generaciones en paralelo</li>
+      <li>He revisado ambos clips y seleccionado o combinado los mejores fragmentos</li>
+    </ul>
+  </div>
+</section>
+
+<div class="nav-modulos">
+  <a href="modulo_03.html">← Módulo 03: Kling AI 3.0</a>
+  <a href="dojo_challenge.html">🥋 Dojo Challenge →</a>
+</div>
+
+</div>
+
+<footer>Generado por <strong>Dojo 🥋</strong> — Geniallabs Academy · Módulo 04/04 · <a href="dojo_challenge.html" style="color:#f59e0b;">Dojo Challenge →</a></footer>
+</body>
+</html>

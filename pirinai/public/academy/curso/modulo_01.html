@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 01 — El Sistema de Producción con IA | Geniallabs Dojo</title>
+<style>
+  :root {
+    --negro: #0f0f0f; --gris-oscuro: #1a1a1a; --gris: #2a2a2a; --gris-borde: #333;
+    --blanco: #f0f0f0; --blanco-suave: #aaaaaa; --amarillo: #f5c518; --verde: #00c97a;
+    --rojo: #ff4545; --azul: #4dabf7; --morado: #cc5de8; --naranja: #ff922b;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--negro); color: var(--blanco); font-family: var(--font); line-height: 1.7; }
+
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-bottom: 2px solid var(--amarillo); padding: 50px 40px 36px; text-align: center;
+  }
+  .nav-back { display: inline-block; margin-bottom: 16px; color: var(--amarillo); text-decoration: none; font-size: 0.82rem; font-weight: 700; }
+  .hero .badge { display: inline-block; background: var(--amarillo); color: var(--negro); font-weight: 800; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+  .hero h1 { font-size: 2.2rem; font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+  .hero h1 span { color: var(--amarillo); }
+  .hero .subtitle { color: var(--blanco-suave); font-size: 1rem; max-width: 600px; margin: 0 auto; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 44px 0; border-bottom: 1px solid var(--gris-borde); }
+  h2 { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  h2::after { content: ''; flex: 1; height: 1px; background: var(--gris-borde); }
+  h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; margin-top: 20px; }
+  p { color: var(--blanco-suave); font-size: 0.92rem; margin-bottom: 14px; }
+  strong { color: var(--blanco); }
+
+  .intro-box {
+    background: linear-gradient(135deg, rgba(245,197,24,0.08), rgba(77,171,247,0.06));
+    border: 1px solid rgba(245,197,24,0.25); border-radius: 12px; padding: 24px; margin-bottom: 28px;
+  }
+  .intro-box .objetivo-label { font-size: 0.65rem; font-weight: 900; color: var(--amarillo); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+  .intro-box p { color: var(--blanco); font-size: 0.94rem; }
+
+  .pipeline-vertical { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+  .pv-step { display: flex; gap: 16px; align-items: flex-start; padding-bottom: 28px; position: relative; }
+  .pv-step:not(:last-child)::before { content: ''; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--gris-borde); }
+  .pv-num { width: 36px; height: 36px; border-radius: 50%; background: var(--amarillo); color: var(--negro); font-weight: 900; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; z-index: 1; }
+  .pv-body { flex: 1; }
+  .pv-herramienta { display: inline-block; background: var(--gris); border: 1px solid var(--gris-borde); border-radius: 6px; padding: 2px 9px; font-size: 0.72rem; color: var(--azul); font-weight: 700; margin-bottom: 8px; }
+  .pv-body h3 { margin-top: 0; }
+
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 600px) { .vs-grid { grid-template-columns: 1fr; } }
+  .novato-box, .experto-box { border-radius: 10px; padding: 18px; }
+  .novato-box { background: rgba(255,69,69,0.08); border: 1px solid rgba(255,69,69,0.3); }
+  .experto-box { background: rgba(0,201,122,0.08); border: 1px solid rgba(0,201,122,0.3); }
+  .vs-label { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .novato-box .vs-label { color: var(--rojo); }
+  .experto-box .vs-label { color: var(--verde); }
+  .vs-content { font-size: 0.88rem; color: var(--blanco-suave); line-height: 1.5; }
+
+  .trucos-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+  .truco { display: flex; gap: 12px; align-items: flex-start; background: var(--gris-oscuro); border-radius: 8px; padding: 12px 14px; border-left: 3px solid var(--amarillo); }
+  .truco-ico { font-size: 1.1rem; flex-shrink: 0; }
+  .truco-txt { font-size: 0.88rem; color: var(--blanco-suave); }
+  .truco-txt strong { color: var(--blanco); display: block; margin-bottom: 2px; }
+
+  .img-full { width: 100%; border-radius: 10px; border: 1px solid var(--gris-borde); margin: 16px 0; display: block; }
+
+  .ampliacion { background: var(--gris-oscuro); border: 1px solid var(--gris-borde); border-radius: 12px; padding: 24px; margin-top: 24px; }
+  .amp-label { font-size: 0.65rem; font-weight: 900; color: var(--morado); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+  .amp-label span { background: var(--morado); color: white; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+  .checklist li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; color: var(--blanco-suave); }
+  .checklist li::before { content: '✅'; flex-shrink: 0; }
+
+  footer { text-align: center; padding: 40px 24px; color: var(--blanco-suave); font-size: 0.8rem; }
+  footer strong { color: var(--amarillo); }
+  .nav-modulos { display: flex; justify-content: space-between; padding: 30px 0; }
+  .nav-modulos a { color: var(--amarillo); text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="nav-back" href="index.html">← Volver al índice</a>
+  <div class="badge">🥋 Módulo 01 de 04</div>
+  <h1>El Sistema de <span>Producción con IA</span></h1>
+  <p class="subtitle">Entiende el pipeline completo antes de ejecutar un solo prompt. El orden importa.</p>
+</div>
+
+<div class="container">
+
+<section>
+  <div class="intro-box">
+    <div class="objetivo-label">🎯 Lo que vas a aprender</div>
+    <p>Por qué un sistema de producción con IA necesita <strong>dos herramientas distintas</strong> — una para crear imágenes consistentes y otra para animarlas — y cómo encajan en un flujo que puedes repetir en cualquier proyecto.</p>
+  </div>
+
+  <img class="img-full" src="assets/Screen_Shot_30-03-2026_at_10.21.webp" alt="Sistema de producción con IA generativa — diagrama completo">
+  <p style="font-size:0.78rem;color:var(--blanco-suave);text-align:center;margin-top:-10px;">📸 Captura real del hilo — el mapa del sistema completo</p>
+</section>
+
+<section>
+  <h2>🏗️ El Pipeline Completo</h2>
+  <p>El sistema funciona en <strong>cuatro fases encadenadas</strong>. No se puede saltar ninguna sin comprometer el resultado. Cada fase produce el input de la siguiente.</p>
+
+  <div class="pipeline-vertical">
+    <div class="pv-step">
+      <div class="pv-num">1</div>
+      <div class="pv-body">
+        <div class="pv-herramienta">🎨 Nano Banana Pro</div>
+        <h3>Definir el estilo visual y el personaje</h3>
+        <p>Antes de generar nada, decides qué look quieres: ¿estilo Pixar? ¿anime 3D? ¿cartoon realista? El estilo se "aprende" en esta fase y tiene que mantenerse consistente en todo lo que sigue. Aquí también se crea la <strong>hoja de personaje</strong> — el documento de referencia que usarás en todos los pasos siguientes.</p>
+      </div>
+    </div>
+
+    <div class="pv-step">
+      <div class="pv-num">2</div>
+      <div class="pv-body">
+        <div class="pv-herramienta">🖼️ Nano Banana Pro</div>
+        <h3>Crear los frames clave (inicio y final)</h3>
+        <p>Con la hoja de personaje como referencia, generas las imágenes estáticas que marcan los extremos de la animación. <strong>Siempre empieza por el frame final</strong> — el que más control creativo requiere — y luego crea el inicial para que Kling interpole entre ellos.</p>
+      </div>
+    </div>
+
+    <div class="pv-step">
+      <div class="pv-num">3</div>
+      <div class="pv-body">
+        <div class="pv-herramienta">🎬 Kling AI 3.0</div>
+        <h3>Animar entre los frames con Kling</h3>
+        <p>Kling recibe el frame inicial y el final, y genera la animación de transición. No inventa el movimiento desde cero — <strong>interpola</strong> respetando los materiales, la iluminación y la identidad del personaje que ya estableciste en Nano Banana Pro.</p>
+      </div>
+    </div>
+
+    <div class="pv-step">
+      <div class="pv-num">4</div>
+      <div class="pv-body">
+        <div class="pv-herramienta">✂️ Premiere Pro / DaVinci</div>
+        <h3>Editar y combinar clips</h3>
+        <p>Los clips generados por Kling se exportan como MP4 y se ensamblan en tu editor. Generar <strong>2 variaciones en paralelo</strong> te da opciones para elegir la mejor toma o combinar fragmentos de ambas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🔧 Las Dos Herramientas del Sistema</h2>
+
+  <h3>1️⃣ Nano Banana Pro — El motor de imágenes</h3>
+  <p>Nano Banana Pro es un generador de imágenes con chat conversacional que <strong>destaca en render 3D estilizado</strong>. Su ventaja clave es la capacidad de mantener identidad visual entre generaciones: mismo personaje, distintas poses, mismo look. Esto es exactamente lo que se necesita para producir frames consistentes que Kling pueda animar sin "romper" el personaje.</p>
+
+  <h3>2️⃣ Kling AI 3.0 — El motor de vídeo</h3>
+  <p>Kling es el modelo de vídeo IA de Kuaishou (empresa china detrás de la plataforma Kwai). La versión 3.0, lanzada en febrero de 2026, es la primera en generar <strong>vídeo nativo 4K a 60fps</strong> — no upscalado, nativo. Tiene tres modos de trabajo según el nivel de control que necesites (veremos esto en el Módulo 03).</p>
+
+  <div class="vs-grid">
+    <div class="novato-box">
+      <div class="vs-label">❌ Error del novato</div>
+      <div class="vs-content">Intentar hacer todo con una sola herramienta: pedirle a Kling que genere el personaje Y lo anime. Sin una imagen de referencia de calidad, Kling va a cambiar el diseño del personaje entre frames. El resultado parece que tiene cara de otra persona en cada segundo.</div>
+    </div>
+    <div class="experto-box">
+      <div class="vs-label">✅ Actúa como experto</div>
+      <div class="vs-content">Separa la imagen del movimiento. Nano Banana Pro crea los frames perfectos. Kling solo añade movimiento — no tiene que inventar el diseño. Cuando cada herramienta hace lo que mejor sabe hacer, el resultado es el producto de dos IA en su mejor momento.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>💡 Trucos Clave del Módulo</h2>
+  <div class="trucos-list">
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>La hoja de personaje es tu pasaporte</strong>La hoja de personaje (front/side/back view) es el documento de referencia que usarás en TODOS los pasos siguientes. Sin ella, cada generación puede variar el diseño. Con ella, mantienes identidad consistente.</div>
+    </div>
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>Frame final primero, siempre</strong>Contraintuitivo pero efectivo: crea primero el frame de llegada (el "resultado" de la animación). Es el que requiere más trabajo y control. El frame inicial es más fácil de generar a partir del final.</div>
+    </div>
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>Genera 2 clips en paralelo</strong>Pide siempre 2 generaciones en Kling. El tiempo transcurre en paralelo (no es el doble de espera) y tienes dos opciones de las que elegir la mejor toma o combinar fragmentos en edición.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🚀 Ampliación Técnica — Contexto del Sector</h2>
+  <div class="ampliacion">
+    <div class="amp-label"><span>+</span>Del hilo al sector: qué más necesitas saber</div>
+
+    <h3>Por qué este pipeline funciona en 2026</h3>
+    <p>El pipeline Nano Banana Pro → Kling sigue la misma lógica que los estudios de animación profesional llevan décadas aplicando: <strong>separar diseño de movimiento</strong>. Un artista de concept art no es el mismo que el animador. Aquí la IA hace ambas cosas, pero en herramientas distintas optimizadas para cada tarea.</p>
+    <p>La diferencia respecto a intentos anteriores con IA: en 2023-2024, la consistencia de personaje entre frames era el mayor problema. Modelos como Stable Diffusion generaban la misma descripción con resultados completamente distintos. Nano Banana Pro resuelve esto mediante <strong>context locking</strong> en el chat conversacional — el modelo "recuerda" el personaje dentro de la sesión.</p>
+
+    <h3>El problema que resuelve el sistema</h3>
+    <p>Sin este sistema, el proceso de "animar con IA" produce lo que los usuarios llaman <em>flickering</em> o <em>morphing</em>: el personaje parece diferente en cada frame porque el modelo de vídeo tiene que inventar el diseño desde cero para cada momento. Con frames de referencia de calidad, el modelo de vídeo solo tiene que interpolar — un problema mucho más sencillo.</p>
+
+    <h3>✅ Mejores prácticas del sector</h3>
+    <ul class="checklist">
+      <li>Define el style guide antes del primer prompt — colores exactos, proporciones, materiales</li>
+      <li>Genera la hoja de personaje con 3 vistas mínimas (frontal, lateral, trasera)</li>
+      <li>Mantén el mismo fondo/entorno en todos los frames de la misma escena</li>
+      <li>Usa la misma iluminación base en todos los frames — la coherencia lumínica es lo que "pega" la escena</li>
+      <li>Revisa los frames antes de animar — un defecto pequeño en la imagen se amplifica en el vídeo</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>✅ Checklist del Módulo</h2>
+  <ul class="checklist">
+    <li>Entiendo que el sistema tiene dos herramientas con roles distintos</li>
+    <li>Sé que la hoja de personaje va primero y es el documento de referencia</li>
+    <li>Entiendo que el frame final se crea antes que el inicial</li>
+    <li>Sé que Kling interpola entre frames, no inventa el diseño</li>
+    <li>Tengo claro que generar 2 clips en paralelo es más eficiente que 1</li>
+  </ul>
+</section>
+
+<div class="nav-modulos">
+  <a href="index.html">← Índice</a>
+  <a href="modulo_02.html">Módulo 02: Nano Banana Pro →</a>
+</div>
+
+</div>
+
+<footer>Generado por <strong>Dojo 🥋</strong> — Geniallabs Academy · Módulo 01/04</footer>
+</body>
+</html>

@@ -1,0 +1,626 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.08 0.01 240);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.12 0.01 240);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.12 0.01 240);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.98 0 0);
+  --primary-foreground: oklch(0.08 0.01 240);
+  --secondary: oklch(0.18 0.02 240);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.18 0.02 240);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.55 0.15 160);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.25 0.02 240);
+  --input: oklch(0.18 0.02 240);
+  --ring: oklch(0.55 0.15 160);
+  --academy: oklch(0.55 0.2 250);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.1 0.01 240);
+  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.98 0 0);
+  --sidebar-primary-foreground: oklch(0.08 0.01 240);
+  --sidebar-accent: oklch(0.18 0.02 240);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(0.25 0.02 240);
+  --sidebar-ring: oklch(0.55 0.15 160);
+}
+
+
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-academy: var(--academy);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ─── Preset prose (description larga, seo_long_form, prompt_explanation) ─ */
+.preset-prose {
+  color: oklch(0.92 0 0 / 0.85);
+  line-height: 1.7;
+}
+.preset-prose > * + * { margin-top: 0.9em; }
+.preset-prose h2,
+.preset-prose h3,
+.preset-prose h4 {
+  color: oklch(0.97 0 0 / 0.95);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  line-height: 1.25;
+}
+.preset-prose h2 { font-size: 1.25rem; }
+.preset-prose h3 { font-size: 1.05rem; }
+.preset-prose h4 { font-size: 0.95rem; }
+.preset-prose p { color: oklch(0.92 0 0 / 0.78); }
+.preset-prose strong { color: oklch(0.98 0 0 / 0.95); font-weight: 600; }
+.preset-prose em { color: oklch(0.92 0 0 / 0.85); font-style: italic; }
+.preset-prose code {
+  background: oklch(0.20 0 0 / 0.6);
+  border: 1px solid oklch(0.45 0 0 / 0.3);
+  color: oklch(0.92 0.05 200 / 0.95);
+  padding: 0.1em 0.35em;
+  border-radius: 0.3em;
+  font-size: 0.9em;
+}
+.preset-prose ul,
+.preset-prose ol { padding-left: 1.4em; }
+.preset-prose ul { list-style: disc; }
+.preset-prose ol { list-style: decimal; }
+.preset-prose li { margin-top: 0.3em; }
+.preset-prose ul li::marker { color: oklch(0.65 0.18 240 / 0.85); }
+.preset-prose ol li::marker { color: oklch(0.65 0.18 240 / 0.85); font-weight: 600; }
+.preset-prose a {
+  color: oklch(0.72 0.16 240);
+  text-decoration: underline;
+  text-decoration-color: oklch(0.72 0.16 240 / 0.4);
+  text-underline-offset: 2px;
+}
+.preset-prose a:hover { text-decoration-color: oklch(0.72 0.16 240); }
+.preset-prose blockquote {
+  border-left: 3px solid oklch(0.72 0.16 240 / 0.6);
+  padding-left: 1em;
+  color: oklch(0.85 0 0 / 0.75);
+  font-style: italic;
+}
+
+/* ─── Step note — conector + bubble "?" + post-it popover lateral ─────── */
+.step-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-block: 0.25rem;
+  /* margin-right reserva espacio para el popover lateral en desktop */
+}
+.step-note__trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+}
+.step-note__line {
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    oklch(0.65 0.18 240 / 0.55),
+    oklch(0.55 0.22 290 / 0.7)
+  );
+  border-radius: 1px;
+}
+.step-note__line--top { height: 2.5rem; }
+.step-note__line--bottom { height: 1.5rem; }
+.step-note--open .step-note__line--bottom { height: 1rem; }
+
+/* ── Orientación horizontal: flecha-con-? entre input y output ─────── */
+.step-note--horizontal { margin: 0; }
+.step-note--horizontal .step-note__trigger {
+  flex-direction: row;
+  width: auto;
+  align-items: center;
+}
+.step-note__line-h {
+  height: 2px;
+  width: 1.5rem;
+  background: linear-gradient(
+    to right,
+    oklch(0.65 0.18 240 / 0.55),
+    oklch(0.55 0.22 290 / 0.7)
+  );
+  border-radius: 1px;
+}
+.step-note__line-h--right {
+  position: relative;
+}
+/* punta de flecha al final de la línea derecha */
+.step-note__line-h--right::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 7px solid oklch(0.55 0.22 290 / 0.8);
+}
+@media (max-width: 639px) {
+  /* En mobile la flecha horizontal se apila en vertical (↓) */
+  .step-note--horizontal .step-note__trigger { flex-direction: column; }
+  .step-note__line-h { width: 2px; height: 1.25rem; }
+  .step-note__line-h {
+    background: linear-gradient(
+      to bottom,
+      oklch(0.65 0.18 240 / 0.55),
+      oklch(0.55 0.22 290 / 0.7)
+    );
+  }
+  .step-note__line-h--right::after {
+    right: 50%;
+    top: auto;
+    bottom: -1px;
+    transform: translateX(50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid oklch(0.55 0.22 290 / 0.8);
+    border-bottom: 0;
+  }
+}
+
+.step-note__bubble {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: oklch(0.18 0.04 280 / 0.85);
+  border: 1.5px solid oklch(0.65 0.18 240 / 0.6);
+  color: oklch(0.85 0.15 240);
+  font-weight: 700;
+  font-size: 1.15rem;
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+  box-shadow:
+    0 0 0 4px oklch(0.55 0.22 290 / 0.10),
+    0 4px 16px oklch(0.55 0.22 290 / 0.30),
+    inset 0 0 12px oklch(0.65 0.18 240 / 0.18);
+  transition: all 0.2s ease;
+}
+.step-note__bubble-glyph { font-style: italic; line-height: 1; }
+.step-note--open .step-note__bubble-glyph { font-style: normal; }
+.step-note__trigger:hover .step-note__bubble,
+.step-note__trigger:focus-visible .step-note__bubble {
+  border-color: oklch(0.75 0.22 290 / 0.9);
+  box-shadow:
+    0 0 0 6px oklch(0.55 0.22 290 / 0.16),
+    0 6px 22px oklch(0.55 0.22 290 / 0.45),
+    inset 0 0 14px oklch(0.65 0.18 240 / 0.28);
+  transform: scale(1.06);
+}
+.step-note--open .step-note__bubble {
+  border-color: oklch(0.75 0.22 290 / 0.9);
+  background: oklch(0.30 0.10 290 / 0.85);
+  color: oklch(0.95 0 0);
+}
+.step-note__bubble-label {
+  position: absolute;
+  left: calc(100% + 0.75rem);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: oklch(0.75 0.10 280 / 0.75);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.step-note__trigger:hover .step-note__bubble-label,
+.step-note__trigger:focus-visible .step-note__bubble-label { opacity: 1; }
+.step-note--open .step-note__bubble-label { opacity: 0; }
+@media (max-width: 640px) {
+  .step-note__bubble-label { display: none; }
+}
+
+/* ── Backdrop — solo visible en mobile ───────────────────────────── */
+.step-note__backdrop {
+  position: fixed;
+  inset: 0;
+  background: oklch(0.10 0 0 / 0.7);
+  backdrop-filter: blur(6px);
+  z-index: 49;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+.step-note--open .step-note__backdrop {
+  opacity: 1;
+  visibility: visible;
+}
+@media (min-width: 1024px) {
+  .step-note__backdrop { display: none; }
+}
+
+/* ── Popover ─────────────────────────────────────────────────────── */
+.step-note__popover {
+  /* Desktop: popover lateral derecho del bubble */
+  position: absolute;
+  top: calc(2.5rem + 1.375rem); /* línea top + mitad de bubble */
+  left: calc(50% + 2.5rem);
+  transform: translateY(-50%) translateX(-8px);
+  width: 26rem;
+  max-width: calc(100vw - 2rem);
+  z-index: 50;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+.step-note--open .step-note__popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0);
+}
+/* En horizontal el bubble está centrado en la fila (sin línea-top),
+   así que el popover se ancla al centro vertical del wrapper. */
+.step-note--horizontal .step-note__popover {
+  top: 50%;
+}
+@media (max-width: 1023px) {
+  /* Mobile/tablet: popover fixed centered como modal con backdrop */
+  .step-note__popover {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, calc(-50% + 12px));
+    width: min(28rem, calc(100vw - 2rem));
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .step-note--open .step-note__popover {
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ── Post-it paper ──────────────────────────────────────────────── */
+.step-note__paper {
+  position: relative;
+  background: linear-gradient(135deg, oklch(0.93 0.10 95) 0%, oklch(0.91 0.13 88) 100%);
+  color: oklch(0.22 0.04 50);
+  border-radius: 4px;
+  padding: 1.75rem 1.5rem 1.5rem;
+  box-shadow:
+    0 1px 1px oklch(0 0 0 / 0.18),
+    0 2px 4px oklch(0 0 0 / 0.12),
+    0 12px 24px -8px oklch(0 0 0 / 0.32),
+    0 32px 60px -16px oklch(0 0 0 / 0.4),
+    inset 0 -2px 8px oklch(0.5 0.15 60 / 0.08);
+  transform: rotate(-0.6deg);
+  transform-origin: center top;
+}
+.step-note__paper::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, transparent 50%, oklch(0 0 0 / 0.10) 50%);
+  border-bottom-right-radius: 4px;
+}
+.step-note__tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 86px;
+  height: 20px;
+  background:
+    linear-gradient(180deg,
+      oklch(0.96 0 0 / 0.35) 0%,
+      oklch(0.96 0 0 / 0.25) 50%,
+      oklch(0.92 0 0 / 0.35) 100%);
+  backdrop-filter: blur(2px);
+  border: 1px solid oklch(0.96 0 0 / 0.25);
+  border-radius: 1px;
+  box-shadow: 0 2px 4px oklch(0 0 0 / 0.15);
+}
+.step-note__close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: oklch(0.95 0.06 80 / 0.7);
+  border: 1px solid oklch(0.50 0.10 50 / 0.25);
+  color: oklch(0.30 0.10 50);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  z-index: 2;
+}
+.step-note__close:hover,
+.step-note__close:focus-visible {
+  background: oklch(0.80 0.18 30 / 0.85);
+  color: oklch(0.20 0.10 30);
+  border-color: oklch(0.40 0.15 30 / 0.5);
+  transform: rotate(90deg);
+}
+.step-note__eyebrow {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: oklch(0.5 0.12 50 / 0.85);
+  margin-bottom: 0.4rem;
+  padding-right: 2rem;
+}
+.step-note__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: oklch(0.18 0.04 50);
+  margin-bottom: 0.85rem;
+  line-height: 1.3;
+  padding-right: 1rem;
+}
+
+/* Tipografía dentro del post-it (anula prompt-note-prose violet) */
+.post-it-prose {
+  color: oklch(0.25 0.04 50);
+  line-height: 1.65;
+  font-size: 0.93rem;
+}
+.post-it-prose > * + * { margin-top: 0.7em; }
+.post-it-prose h2,
+.post-it-prose h3,
+.post-it-prose h4 {
+  color: oklch(0.30 0.15 30);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  margin-top: 1em;
+  text-decoration: underline;
+  text-decoration-color: oklch(0.55 0.22 25 / 0.4);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.post-it-prose strong {
+  color: oklch(0.35 0.20 25);
+  font-weight: 700;
+  background: linear-gradient(transparent 65%, oklch(0.85 0.15 80 / 0.6) 65%);
+  padding: 0 0.1em;
+}
+.post-it-prose em {
+  color: oklch(0.35 0.10 240);
+  font-style: italic;
+}
+.post-it-prose code {
+  background: oklch(0.88 0.05 80);
+  border: 1px solid oklch(0.50 0.10 50 / 0.25);
+  color: oklch(0.30 0.15 30);
+  padding: 0.1em 0.4em;
+  border-radius: 0.3em;
+  font-size: 0.88em;
+  font-weight: 600;
+  font-family: ui-monospace, "JetBrains Mono", monospace;
+}
+.post-it-prose ul { padding-left: 0; list-style: none; }
+.post-it-prose ul li { position: relative; padding-left: 1.5em; margin-top: 0.45em; }
+.post-it-prose ul li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: oklch(0.55 0.22 25 / 0.85);
+  font-size: 0.85em;
+}
+.post-it-prose ol { padding-left: 1.6em; }
+.post-it-prose ol li::marker {
+  color: oklch(0.45 0.22 25 / 0.85);
+  font-weight: 700;
+}
+.post-it-prose blockquote {
+  border-left: 3px solid oklch(0.55 0.22 25 / 0.5);
+  padding-left: 1em;
+  color: oklch(0.30 0.06 50);
+  font-style: italic;
+}
+
+/* ─── SEO long-form decorado — sección editorial ──────────────────────── */
+.seo-prose {
+  color: oklch(0.92 0 0 / 0.85);
+  line-height: 1.75;
+  font-size: 1rem;
+}
+.seo-prose > * + * { margin-top: 1.1em; }
+.seo-prose > p:first-of-type::first-letter {
+  font-size: 3.25rem;
+  font-weight: 800;
+  float: left;
+  line-height: 0.85;
+  margin: 0.18em 0.18em -0.05em -0.02em;
+  background: linear-gradient(135deg, oklch(0.75 0.22 290), oklch(0.70 0.18 240));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.seo-prose h2 {
+  position: relative;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: oklch(0.97 0 0);
+  letter-spacing: -0.01em;
+  margin-top: 2em;
+  padding-left: 1rem;
+  line-height: 1.2;
+}
+.seo-prose h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  bottom: 0.15em;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, oklch(0.72 0.20 290), oklch(0.65 0.18 240));
+  box-shadow: 0 0 12px oklch(0.65 0.18 280 / 0.5);
+}
+.seo-prose h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: oklch(0.95 0 0);
+  margin-top: 1.5em;
+}
+.seo-prose p { color: oklch(0.92 0 0 / 0.82); }
+.seo-prose strong {
+  color: oklch(0.95 0 0);
+  font-weight: 600;
+  background: linear-gradient(transparent 65%, oklch(0.55 0.22 290 / 0.25) 65%);
+  padding: 0 0.1em;
+}
+.seo-prose em { color: oklch(0.78 0.12 200); font-style: italic; }
+.seo-prose code {
+  background: oklch(0.20 0.02 280 / 0.7);
+  border: 1px solid oklch(0.65 0.18 240 / 0.35);
+  color: oklch(0.85 0.12 200);
+  padding: 0.12em 0.4em;
+  border-radius: 0.3em;
+  font-size: 0.9em;
+}
+.seo-prose ul { list-style: none; padding-left: 0; }
+.seo-prose ul li { position: relative; padding-left: 1.6em; margin-top: 0.5em; }
+.seo-prose ul li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: oklch(0.72 0.20 290);
+  font-size: 0.7em;
+  line-height: 1.8;
+}
+.seo-prose ol { padding-left: 1.6em; }
+.seo-prose ol li::marker { color: oklch(0.72 0.20 290); font-weight: 700; }
+.seo-prose blockquote {
+  border-left: 3px solid oklch(0.72 0.20 290 / 0.7);
+  padding: 0.5em 1em;
+  background: oklch(0.55 0.22 290 / 0.05);
+  border-radius: 0 0.5em 0.5em 0;
+  color: oklch(0.85 0 0 / 0.8);
+  font-style: italic;
+}
+
+/* ─── Prompt explanation — variante con color punch para la "nota" ─────── */
+.prompt-note-prose {
+  color: oklch(0.95 0 0 / 0.90);
+  line-height: 1.65;
+}
+.prompt-note-prose > * + * { margin-top: 0.8em; }
+.prompt-note-prose h3,
+.prompt-note-prose h4 {
+  color: oklch(0.85 0.18 280 / 0.95);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  margin-top: 1.2em;
+}
+.prompt-note-prose strong {
+  color: oklch(0.80 0.16 280 / 0.95);
+  font-weight: 600;
+}
+.prompt-note-prose code {
+  background: linear-gradient(
+    135deg,
+    oklch(0.55 0.22 290 / 0.18),
+    oklch(0.65 0.18 240 / 0.12)
+  );
+  border: 1px solid oklch(0.65 0.18 240 / 0.40);
+  color: oklch(0.85 0.18 200);
+  padding: 0.12em 0.4em;
+  border-radius: 0.35em;
+  font-size: 0.88em;
+  font-weight: 500;
+}
+.prompt-note-prose ul { padding-left: 1.3em; list-style: none; }
+.prompt-note-prose ul li { position: relative; padding-left: 0.3em; margin-top: 0.4em; }
+.prompt-note-prose ul li::before {
+  content: "▸";
+  position: absolute;
+  left: -1em;
+  top: 0;
+  color: oklch(0.72 0.20 290 / 0.85);
+  font-weight: 700;
+}
+.prompt-note-prose em { color: oklch(0.78 0.12 200 / 0.92); font-style: italic; }
+

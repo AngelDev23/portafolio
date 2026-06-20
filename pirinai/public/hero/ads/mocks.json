@@ -1,0 +1,165 @@
+{
+  "concept": "ContentCreation module · canon de marca + posters (Barcelona)",
+  "updated_at": "2026-05-28",
+  "model": "gpt_image_2",
+  "shared_params": {
+    "resolution": "2k",
+    "quality": "high"
+  },
+  "brands": {
+    "merce": {
+      "name": "Mercè",
+      "note": "Acento grave en la è final (catalán). Escribir siempre 'Mercè', NUNCA 'Mercé' o 'Merce'.",
+      "sector": "cosmética / perfume",
+      "tagline": "Eau de Parfum · Barcelona",
+      "palette": ["beige cream warm", "burgundy / burdeos deep"],
+      "look": "Editorial premium, soft warm cinematic, magazine-grade",
+      "canon": {
+        "model_face": "/hero/ads/sheet-model-merce-v2.webp",
+        "model_description": "European woman, jet-black chin-length bob with soft side-swept fringe, olive-fair skin, soft delicate features, high cheekbones, brown eyes, calm confident expression",
+        "wardrobe": "Beige silk blouse + burgundy tailored trousers",
+        "bottle_sheet": "/hero/ads/sheet-merce-bottle-v2.webp",
+        "bottle_description": "Rectangular clear glass body with multiple narrow vertical faceted bevels on the side edges, slim polished gold metal collar, large OCTAGONAL DIAMOND-CUT FACETED CLEAR CRYSTAL STOPPER on top, brand name 'Mercè' SCREEN-PRINTED DIRECTLY ON THE CLEAR GLASS in deep burgundy serif typography (NO sticker, NO label, NO paper wrap), light amber-golden liquid filling three-quarters"
+      }
+    },
+    "ume": {
+      "name": "UMÉ",
+      "note": "Acento agudo en la É final. Logotipo: brush-style red typography. Kanji subtítulo: ラーメン (ramen).",
+      "sector": "restaurante / ramen",
+      "tagline": "Ramen · Carrer Aragó 142",
+      "palette": ["deep red brush", "dark moody warm tungsten", "black ceramic", "golden broth"],
+      "look": "Dramatic food editorial, dark moody, warm tungsten kitchen rim light",
+      "canon": {
+        "plate": "/hero/ads/sheet-ramen-ume-v1.webp",
+        "plate_description": "Black ceramic bowl, rich golden tonkotsu broth, soft-boiled egg with jammy yolk, two chashu pork belly slices, fresh green scallions, one rectangular sheet of nori, photographic steam",
+        "cook": "/hero/ads/sheet-cook-ume-v1.webp",
+        "cook_description": "Eccentric expressive Japanese chef late forties: tanned weathered skin, sharp lively eyes, salt-and-pepper hair tied back with a RED HACHIMAKI headband across the forehead, slight stubble, dark indigo blue cotton kimono with thick black obi belt, sleeves tied with white tasuki cords, white apron, theatrical animated face"
+      }
+    }
+  },
+  "art_direction": {
+    "city": "Barcelona — Passeig de Gràcia",
+    "lens": "150mm telephoto compression (for future marquesina shots)",
+    "framing": "Frontal head-on, casi 2D, la marquesina llena el frame como un plano (para futuras tomas)",
+    "background": "Bokeh modernista (Casa Batlló y fachadas Gaudí) desenfocado, peatones cruzando, sin distorsión",
+    "look": "Editorial advertising photography, magazine-grade, premium"
+  },
+  "sheets": [
+    {
+      "id": "sheet-model-merce-v1",
+      "purpose": "Canon facial inicial Mercè — superseded by v2, kept as reference",
+      "file": "/hero/ads/sheet-model-merce-v1.png",
+      "higgsfield_job_id": "04f8061f-44cd-4f3d-8114-1ac126d5b4bf",
+      "active": false
+    },
+    {
+      "id": "sheet-model-merce-v2",
+      "purpose": "CANON FACIAL Mercè — pelo jet-black chin-length bob, paleta beige/burdeos. Usar como --image en futuras tomas con la modelo.",
+      "file": "/hero/ads/sheet-model-merce-v2.webp",
+      "higgsfield_job_id": "8167f650-0549-489b-9892-5598e6c97eb5",
+      "active": true,
+      "aspect_ratio": "16:9",
+      "prompt": "Character reference sheet of a European woman based on the same face shown in the reference image — but with slightly longer JET-BLACK hair (sitting just below the jawline, soft chin-length bob with a soft side-swept fringe, no pixie crop), olive-fair skin with subtle warmth, soft delicate features, high cheekbones, brown eyes, calm confident expression. The sheet shows four panels arranged horizontally side by side on a clean off-white studio background: panel 1) frontal headshot, neutral relaxed expression looking straight at camera; panel 2) three-quarter profile, slight closed-mouth smile, looking slightly off-camera; panel 3) full-body standing in a simple beige silk blouse and burgundy tailored trousers, hands relaxed at sides; panel 4) close-up portrait, soft serious gaze, slight tilt of the head. Same face, same jet-black chin-length hair, same bone structure across all four panels. Consistent soft cinematic editorial lighting from camera-left. Magazine-grade detail, no text or labels, clean fashion model sheet aesthetic, neutral warm color palette with beige and burgundy accents."
+    },
+    {
+      "id": "sheet-ramen-ume-v1",
+      "purpose": "CANON PLATO UMÉ — bowl + plating idéntico. Usar como --image en cualquier toma del bowl.",
+      "file": "/hero/ads/sheet-ramen-ume-v1.webp",
+      "higgsfield_job_id": "3e9f3745-c7e0-4385-9ba0-241c2d39ee0e",
+      "active": true,
+      "aspect_ratio": "16:9",
+      "prompt": "Product reference sheet of the same tonkotsu ramen bowl shown in the reference image — black ceramic bowl with subtle texture, rich golden-amber broth, one soft-boiled egg cut to show jammy yolk, two slices of chashu pork belly with caramelized edge, fresh green scallions, one rectangular sheet of nori, faint slick of chili oil on the broth surface. The sheet shows four panels arranged horizontally side by side on a dark moody background: panel 1) clean overhead top-down shot of the full bowl, all ingredients perfectly arranged; panel 2) 45-degree angle hero shot with photographic steam rising; panel 3) extreme close-up of the soft-boiled egg cross-section sitting on the broth; panel 4) side profile of the bowl with steam rising tall. Same bowl, same recipe, same plating across all four panels. Consistent dramatic food photography lighting, warm tungsten side light, deep shadows. Magazine-grade detail, no text or labels, premium food editorial style."
+    },
+    {
+      "id": "sheet-merce-bottle-v1",
+      "purpose": "Bottle sheet v1 con pegatina — archivado (corregido en v2 con texto impreso directo).",
+      "file": "/hero/ads/sheet-merce-bottle-v1.png",
+      "higgsfield_job_id": "8fa9a9db-facf-4091-97fa-0be9fb4980f2",
+      "active": false,
+      "aspect_ratio": "16:9",
+      "engine": "nano_banana_2",
+      "ref_image_used": "/hero/ads/poster-merce-square-v1.webp"
+    },
+    {
+      "id": "sheet-merce-bottle-v2",
+      "purpose": "CANON FRASCO Mercè — TEXTO IMPRESO DIRECTO EN VIDRIO (sin pegatina). Frasco facetado con tapón diamante octagonal, collar dorado, líquido ámbar. Usar como --image en futuras tomas con el frasco.",
+      "file": "/hero/ads/sheet-merce-bottle-v2.webp",
+      "higgsfield_job_id": "f0143591-c4c2-4856-8079-e24436efcc7d",
+      "active": true,
+      "aspect_ratio": "16:9",
+      "engine": "nano_banana_2",
+      "ref_image_used": "/hero/ads/poster-merce-square-v1.webp",
+      "prompt": "Product reference sheet of the same FACETED CLEAR GLASS PERFUME BOTTLE. Rectangular clear glass body with sharply cut faceted vertical bevels on the side edges, slim polished gold metal collar, large OCTAGONAL DIAMOND-CUT FACETED CLEAR CRYSTAL STOPPER on top resembling a cut gemstone, light amber-golden liquid filling three-quarters. CRITICAL: the word 'Mercè' (grave accent) is SCREEN-PRINTED DIRECTLY ON THE CLEAR GLASS in deep burgundy serif typography — NO PAPER STICKER, NO PAPER LABEL, NO ADHESIVE WRAP. The text reads through the clear glass with amber liquid behind it. Four horizontal panels on warm cream backdrop with subtle burgundy gradient: frontal, 3/4 angle, side profile, macro close-up of diamond stopper + gold collar. Same bottle across all panels. Premium beauty editorial product sheet style."
+    },
+    {
+      "id": "sheet-cook-ume-v1",
+      "purpose": "CANON COCINERO UMÉ — chef japonés expresivo. Usar como --image en futuras tomas con el chef.",
+      "file": "/hero/ads/sheet-cook-ume-v1.webp",
+      "higgsfield_job_id": "259360fd-71d4-4365-98b7-6131c3333ecc",
+      "active": true,
+      "aspect_ratio": "16:9",
+      "prompt": "Character reference sheet of an eccentric, expressive Japanese chef in his late forties: weathered tanned skin, sharp lively eyes, short salt-and-pepper hair tied back with a red hachimaki headband across the forehead, slight stubble, animated theatrical face. He wears a traditional dark indigo blue cotton kimono with a thick black obi belt, sleeves tied back with white tasuki cords, white apron with subtle broth stains, samue style. The sheet shows four panels arranged horizontally side by side on a deep dark moody background with subtle warm rim light: panel 1) frontal mid-shot, big enthusiastic smile, arms raised mid-gesture as if shouting irasshaimase greeting; panel 2) three-quarter profile portrait, focused intense expression, holding a wooden ladle with steam rising; panel 3) full-body standing pose, hands on hips, full kimono and apron clearly visible, head tilted with playful grin; panel 4) close-up portrait, eyes squinted from laughter, mouth wide open mid-shout. Same chef, same outfit, same age, same hachimaki and same features across all four panels. Consistent dramatic cinematic side lighting from camera-right with warm tungsten kitchen glow. Magazine-grade detail, no text or labels, food editorial character sheet style, premium."
+    }
+  ],
+  "posters": [
+    {
+      "id": "poster-merce-vertical-v1",
+      "brand": "Mercè",
+      "aspect_ratio": "9:16",
+      "file": "/hero/ads/poster-merce-vertical-v1.png",
+      "ref_image": "/hero/ads/sheet-model-merce-v2.webp",
+      "higgsfield_job_id": "94471e22-41bf-494b-92db-d415511ddaef",
+      "prompt": "Editorial perfume advertising poster in 9:16 vertical format for the fictional brand Mercè (with grave accent on the final letter, written as Mercè). Composition: the woman shown in the reference image — jet-black chin-length bob with soft side-swept fringe, olive-fair skin, soft delicate features, brown eyes — wearing a simple beige silk blouse, holding a faceted clear glass perfume bottle delicately near her chin, soft serene expression looking slightly off-camera. Soft warm cinematic studio lighting from camera-left, beige and burgundy color palette: warm cream backdrop with subtle deep burgundy gradient in the lower third. The logotype 'Mercè' in elegant minimalist serif typography centered at the very top of the poster. Small refined caption 'Eau de Parfum · Barcelona' at the very bottom. Premium magazine-grade advertising photography, clean negative space, editorial polish, no busstop, no marquee, no exterior context — just the poster artwork itself filling the frame."
+    },
+    {
+      "id": "poster-merce-horizontal-v1",
+      "brand": "Mercè",
+      "aspect_ratio": "16:9",
+      "file": "/hero/ads/poster-merce-horizontal-v1.png",
+      "ref_image": "/hero/ads/sheet-model-merce-v2.webp",
+      "higgsfield_job_id": "7b1a16ff-7335-43aa-8a58-b0390adbb3d5",
+      "prompt": "Editorial perfume advertising poster in 16:9 horizontal format for the fictional brand Mercè (with grave accent on the final letter, written as Mercè). Composition: the woman shown in the reference image — jet-black chin-length bob with soft side-swept fringe, olive-fair skin — positioned on the LEFT third of the frame, three-quarter turned looking off into the right of the frame with a slight closed-mouth smile, wearing a beige silk blouse. On the RIGHT third, the faceted clear glass perfume bottle stands on a deep burgundy velvet surface, soft light catching the facets. Generous warm cream negative space between them in the middle. Logotype 'Mercè' in elegant minimalist serif typography placed top-right, small refined caption 'Eau de Parfum · Barcelona' tucked bottom-right under the bottle. Beige + burgundy color palette. Premium magazine-grade advertising photography, cinematic side lighting, no exterior context — just the poster artwork itself."
+    },
+    {
+      "id": "poster-merce-square-v1",
+      "brand": "Mercè",
+      "aspect_ratio": "1:1",
+      "file": "/hero/ads/poster-merce-square-v1.webp",
+      "ref_image": "/hero/ads/sheet-model-merce-v2.webp",
+      "higgsfield_job_id": "ac87733a-828b-4d68-8262-990a3289f10e",
+      "prompt": "Editorial perfume advertising poster in 1:1 square format for the fictional brand Mercè (with grave accent on the final letter, written as Mercè). Tight square composition: the woman shown in the reference image — jet-black chin-length bob with soft side-swept fringe, olive-fair skin — in a close-up frontal portrait, wearing a beige silk blouse, the faceted clear glass perfume bottle held softly in her hand just below her collarbone, both her face and the bottle in sharp focus. Backdrop: smooth warm cream/beige with a soft burgundy lighting glow on the right edge. Logotype 'Mercè' in elegant minimalist serif typography centered above her head. Small refined caption 'Eau de Parfum · Barcelona' centered at the bottom. Symmetrical balanced graphic composition, premium magazine cover energy, beige + burgundy palette, no exterior context — just the poster artwork itself."
+    },
+    {
+      "id": "poster-ume-vertical-v1",
+      "brand": "UMÉ",
+      "aspect_ratio": "9:16",
+      "file": "/hero/ads/poster-ume-vertical-v1.png",
+      "ref_image": "/hero/ads/sheet-ramen-ume-v1.webp",
+      "higgsfield_job_id": "cc2d1c10-300a-4414-bdca-53e8314b3338",
+      "prompt": "Editorial Japanese ramen restaurant advertising poster in 9:16 vertical format for the fictional brand UMÉ. Composition: at the TOP of the poster, large bold red brush-style logotype 'UMÉ' with a small line of Kanji 'ラーメン' (ramen) underneath. In the CENTER-UPPER section, an eccentric expressive Japanese chef in his late forties — weathered tanned skin, salt-and-pepper hair tied back with a RED HACHIMAKI headband, slight stubble, dark indigo blue cotton kimono with thick black obi belt and sleeves tied with white tasuki cords, white apron — proudly presenting the bowl to camera with both hands, big enthusiastic smile mid-shout, dramatic warm tungsten kitchen rim light. In the LOWER half, the SAME bowl of tonkotsu ramen shown in the reference image — black ceramic bowl, golden broth, soft-boiled egg with jammy yolk, chashu pork slices, scallions, nori sheet — overhead-angle hero shot with photographic steam rising. Dark moody warm background, deep shadows. Small tagline at the very bottom: 'Ramen · Carrer Aragó 142'. Premium food editorial advertising photography, dramatic, no exterior context — just the poster artwork itself filling the frame."
+    },
+    {
+      "id": "poster-ume-horizontal-v1",
+      "brand": "UMÉ",
+      "aspect_ratio": "16:9",
+      "file": "/hero/ads/poster-ume-horizontal-v1.webp",
+      "ref_image": "/hero/ads/sheet-ramen-ume-v1.webp",
+      "higgsfield_job_id": "6ee4b03b-2375-43e3-be63-72da9351ee36",
+      "prompt": "Editorial Japanese ramen restaurant advertising poster in 16:9 horizontal format for the fictional brand UMÉ. Composition: on the LEFT half, an eccentric expressive Japanese chef in his late forties — weathered tanned skin, salt-and-pepper hair tied back with a RED HACHIMAKI headband, slight stubble, dark indigo blue cotton kimono with thick black obi belt and sleeves tied with white tasuki cords, white apron — mid-action animated gesture, big mouth-open shout, holding a wooden ladle dripping broth. On the RIGHT half, the SAME bowl of tonkotsu ramen shown in the reference image — black ceramic bowl, golden broth, soft-boiled egg with jammy yolk, chashu pork slices, scallions, nori sheet — 45-degree hero angle with tall photographic steam rising. Logotype 'UMÉ' in large bold red brush-style typography in the upper-left corner, with small Kanji 'ラーメン' underneath. Small tagline at bottom-right: 'Ramen · Carrer Aragó 142'. Dark moody warm background, dramatic tungsten side lighting, deep shadows. Premium food editorial advertising photography, no exterior context — just the poster artwork itself filling the frame."
+    },
+    {
+      "id": "poster-ume-square-v1",
+      "brand": "UMÉ",
+      "aspect_ratio": "1:1",
+      "file": "/hero/ads/poster-ume-square-v1.webp",
+      "ref_image": "/hero/ads/sheet-ramen-ume-v1.webp",
+      "higgsfield_job_id": "48a0f5a9-5289-488d-a914-50c2ea05ef62",
+      "prompt": "Editorial Japanese ramen restaurant advertising poster in 1:1 square format for the fictional brand UMÉ. Symmetrical balanced composition: at the TOP, large bold red brush-style logotype 'UMÉ' centered, with small Kanji 'ラーメン' underneath. In the CENTER, the SAME bowl of tonkotsu ramen shown in the reference image — black ceramic bowl, golden broth, soft-boiled egg with jammy yolk, chashu pork slices, scallions, nori sheet — clean overhead top-down hero shot with light photographic steam rising. Behind/above the bowl as if peeking in from the top, the same eccentric Japanese chef in his late forties — salt-and-pepper hair with RED HACHIMAKI headband, dark indigo blue cotton kimono, white apron — leaning into frame with a wide enthusiastic smile and squinted laughter eyes. Dark moody warm background. Small tagline centered at the very bottom: 'Ramen · Carrer Aragó 142'. Dramatic tungsten kitchen lighting, deep rich shadows. Premium food editorial advertising photography, no exterior context — just the poster artwork itself."
+    }
+  ],
+  "next_steps": [
+    "(Opcional) Regenerar posters UMÉ pasando sheet-cook-ume-v1 como --image para lockear también la cara del chef.",
+    "Generar marquesinas (horizontal + vertical) — montar el poster correspondiente dentro de la marquesina, con contexto de Passeig de Gràcia pero el foco en la marquesina.",
+    "Una vez aprobado el módulo de Escena 1, generar Escena 2 (comparativa agencia vs IA con workflow ComfyUI) y Escena 3 (8 escenarios de la modelo, 4 lifestyles del bowl)."
+  ]
+}

@@ -1,0 +1,58 @@
+name: CI
+
+# Puerta de calidad antes de mergear a main. Para que sea efectiva, activa en
+# GitHub → Settings → Branches → Branch protection rule sobre `main`:
+#   "Require status checks to pass before merging" → marca el job "build".
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Cancela runs antiguos del mismo PR/rama si llega un push nuevo.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      # Lee la versión de pnpm del campo packageManager de package.json.
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install (frozen lockfile)
+        run: pnpm install --frozen-lockfile
+
+      # Gate principal: 0 errores de tipos. Cumple el criterio "un PR con
+      # error de tipos no se puede mergear" (next.config ya no ignora errores).
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit
+
+      # Invocamos next build directamente (no `pnpm build`) para fijar la
+      # memoria a 6 GB: el script de package.json pide 12 GB y los runners
+      # estándar de GitHub tienen ~7 GB. Si esto hiciera OOM, sube a un runner
+      # mayor (p.ej. runs-on: ubuntu-latest-l) o reduce el grafo del build.
+      - name: Build
+        run: pnpm exec next build
+        env:
+          NODE_OPTIONS: --max-old-space-size=6144
+          # Placeholders: el build no debe depender de secretos reales. Las
+          # rutas son dinámicas (server-rendered on demand), así que estos
+          # valores solo evitan que asserts de env revienten en build-time.
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-dummy-publishable-key
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-dummy-anon-key
+          SUPABASE_SERVICE_ROLE_KEY: ci-dummy-service-role-key
+
+      # Bloqueante: 0 vulnerabilidades high en deps de producción. Si aparece
+      # un nuevo high, el merge se bloquea hasta resolverlo (override/upgrade).
+      - name: Audit (prod deps)
+        run: pnpm audit --prod --audit-level=high

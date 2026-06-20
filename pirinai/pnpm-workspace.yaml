@@ -1,0 +1,25 @@
+# Aprueba el script de build nativo de `sharp` (pnpm v11 lo bloquea por
+# defecto y, sin resolver, `pnpm install` sale con error ERR_PNPM_IGNORED_BUILDS
+# — rompería el CI). sharp es transitiva; hoy las imágenes van unoptimized,
+# pero al activar la optimización de Next (tarea 2.1) hará falta compilado.
+# No declaramos `packages:` porque no es un monorepo.
+allowBuilds:
+  sharp: true
+minimumReleaseAgeExclude:
+  - '@next/env@16.2.9'
+  - '@next/swc-darwin-arm64@16.2.9'
+  - '@next/swc-darwin-x64@16.2.9'
+  - '@next/swc-linux-arm64-gnu@16.2.9'
+  - '@next/swc-linux-arm64-musl@16.2.9'
+  - '@next/swc-linux-x64-gnu@16.2.9'
+  - '@next/swc-linux-x64-musl@16.2.9'
+  - '@next/swc-win32-arm64-msvc@16.2.9'
+  - '@next/swc-win32-x64-msvc@16.2.9'
+  - next@16.2.9
+onlyBuiltDependencies:
+  - sharp
+# Fuerza una versión de lodash sin la vuln de code-injection en _.template
+# (GHSA-r5fr-rjxr-66jc). Llega transitivo vía recharts; no hay riesgo real
+# (recharts no pasa input de usuario a _.template) pero limpia el audit high.
+overrides:
+  lodash@<4.17.24: '>=4.17.24'

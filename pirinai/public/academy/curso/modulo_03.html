@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 03 — Kling AI 3.0: Los 3 Modos | Geniallabs Dojo</title>
+<style>
+  :root {
+    --negro: #0f0f0f; --gris-oscuro: #1a1a1a; --gris: #2a2a2a; --gris-borde: #333;
+    --blanco: #f0f0f0; --blanco-suave: #aaaaaa; --amarillo: #f5c518; --verde: #00c97a;
+    --rojo: #ff4545; --azul: #4dabf7; --morado: #cc5de8; --naranja: #ff922b;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--negro); color: var(--blanco); font-family: var(--font); line-height: 1.7; }
+
+  .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border-bottom: 2px solid var(--amarillo); padding: 50px 40px 36px; text-align: center; }
+  .nav-back { display: inline-block; margin-bottom: 16px; color: var(--amarillo); text-decoration: none; font-size: 0.82rem; font-weight: 700; }
+  .hero .badge { display: inline-block; background: var(--amarillo); color: var(--negro); font-weight: 800; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+  .hero h1 { font-size: 2.2rem; font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+  .hero h1 span { color: var(--amarillo); }
+  .hero .subtitle { color: var(--blanco-suave); font-size: 1rem; max-width: 600px; margin: 0 auto; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 44px 0; border-bottom: 1px solid var(--gris-borde); }
+  h2 { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  h2::after { content: ''; flex: 1; height: 1px; background: var(--gris-borde); }
+  h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; margin-top: 22px; }
+  p { color: var(--blanco-suave); font-size: 0.92rem; margin-bottom: 14px; }
+  strong { color: var(--blanco); }
+
+  .intro-box { background: linear-gradient(135deg, rgba(245,197,24,0.08), rgba(77,171,247,0.06)); border: 1px solid rgba(245,197,24,0.25); border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .intro-box .objetivo-label { font-size: 0.65rem; font-weight: 900; color: var(--amarillo); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+  .intro-box p { color: var(--blanco); font-size: 0.94rem; }
+
+  .modos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0; }
+  @media (max-width: 650px) { .modos-grid { grid-template-columns: 1fr; } }
+  .modo-card { background: var(--gris-oscuro); border: 1px solid var(--gris-borde); border-radius: 12px; padding: 20px; }
+  .modo-card.destacado { border-color: var(--amarillo); background: rgba(245,197,24,0.05); }
+  .modo-num { font-size: 1.4rem; margin-bottom: 8px; }
+  .modo-nombre { font-size: 0.9rem; font-weight: 900; margin-bottom: 6px; }
+  .modo-card.destacado .modo-nombre { color: var(--amarillo); }
+  .modo-tag { display: inline-block; background: var(--gris); border: 1px solid var(--gris-borde); border-radius: 4px; padding: 1px 7px; font-size: 0.68rem; color: var(--azul); font-weight: 700; margin-bottom: 10px; }
+  .modo-card.destacado .modo-tag { border-color: var(--amarillo); color: var(--amarillo); }
+  .modo-desc { font-size: 0.82rem; color: var(--blanco-suave); }
+  .modo-pros { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .modo-pros li { font-size: 0.8rem; color: var(--blanco-suave); display: flex; gap: 6px; }
+  .modo-pros li::before { content: '→'; color: var(--verde); flex-shrink: 0; }
+
+  .cuando-usar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+  @media (max-width: 650px) { .cuando-usar { grid-template-columns: 1fr; } }
+  .cu-card { background: var(--gris); border-radius: 8px; padding: 14px; border-top: 3px solid var(--gris-borde); }
+  .cu-card.frames { border-top-color: var(--amarillo); }
+  .cu-card.omni { border-top-color: var(--azul); }
+  .cu-card.motion { border-top-color: var(--morado); }
+  .cu-label { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .cu-card.frames .cu-label { color: var(--amarillo); }
+  .cu-card.omni .cu-label { color: var(--azul); }
+  .cu-card.motion .cu-label { color: var(--morado); }
+  .cu-uso { font-size: 0.82rem; color: var(--blanco-suave); }
+
+  .img-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+  @media (max-width: 600px) { .img-3col { grid-template-columns: 1fr; } }
+  .img-card { border-radius: 8px; overflow: hidden; background: var(--gris); border: 1px solid var(--gris-borde); }
+  .img-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .img-card .img-label { font-size: 0.7rem; color: var(--blanco-suave); padding: 7px 10px; }
+
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 600px) { .vs-grid { grid-template-columns: 1fr; } }
+  .novato-box { background: rgba(255,69,69,0.08); border: 1px solid rgba(255,69,69,0.3); border-radius: 10px; padding: 18px; }
+  .experto-box { background: rgba(0,201,122,0.08); border: 1px solid rgba(0,201,122,0.3); border-radius: 10px; padding: 18px; }
+  .vs-label { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .novato-box .vs-label { color: var(--rojo); }
+  .experto-box .vs-label { color: var(--verde); }
+  .vs-content { font-size: 0.88rem; color: var(--blanco-suave); line-height: 1.5; }
+
+  .trucos-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+  .truco { display: flex; gap: 12px; align-items: flex-start; background: var(--gris-oscuro); border-radius: 8px; padding: 12px 14px; border-left: 3px solid var(--amarillo); }
+  .truco-ico { font-size: 1.1rem; flex-shrink: 0; }
+  .truco-txt { font-size: 0.88rem; color: var(--blanco-suave); }
+  .truco-txt strong { color: var(--blanco); display: block; margin-bottom: 2px; }
+
+  .ampliacion { background: var(--gris-oscuro); border: 1px solid var(--gris-borde); border-radius: 12px; padding: 24px; margin-top: 24px; }
+  .amp-label { font-size: 0.65rem; font-weight: 900; color: var(--morado); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+  .amp-label span { background: var(--morado); color: white; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+  .checklist li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; color: var(--blanco-suave); }
+  .checklist li::before { content: '✅'; flex-shrink: 0; }
+
+  footer { text-align: center; padding: 40px 24px; color: var(--blanco-suave); font-size: 0.8rem; }
+  footer strong { color: var(--amarillo); }
+  .nav-modulos { display: flex; justify-content: space-between; padding: 30px 0; }
+  .nav-modulos a { color: var(--amarillo); text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="nav-back" href="index.html">← Volver al índice</a>
+  <div class="badge">🥋 Módulo 03 de 04</div>
+  <h1>Kling AI 3.0:<br><span>Los 3 Modos de Trabajo</span></h1>
+  <p class="subtitle">Kling 3.0 no es "un modelo". Es un sistema con tres formas de trabajar según el nivel de control que necesitas.</p>
+</div>
+
+<div class="container">
+
+<section>
+  <div class="intro-box">
+    <div class="objetivo-label">🎯 Lo que vas a aprender</div>
+    <p>Los tres modos de Kling AI 3.0, qué hace cada uno, cuándo usar cada uno, y por qué para este tipo de producción controlada el modo Frames es tu principal aliado.</p>
+  </div>
+</section>
+
+<section>
+  <h2>🎬 Los 3 Modos de Kling 3.0</h2>
+
+  <div class="modos-grid">
+    <div class="modo-card destacado">
+      <div class="modo-num">🅰️</div>
+      <div class="modo-nombre">Kling 3 Frames</div>
+      <div class="modo-tag">⭐ EL QUE USAMOS</div>
+      <div class="modo-desc">Toma imágenes clave (inicio y final) y genera la animación entre ellas.</div>
+      <ul class="modo-pros">
+        <li>Mantiene identidad del personaje</li>
+        <li>Preserva materiales (piel, tela, pelo)</li>
+        <li>Evita glitches si las imágenes son coherentes</li>
+        <li>Clips controlados, máxima precisión</li>
+      </ul>
+    </div>
+    <div class="modo-card">
+      <div class="modo-num">🅱️</div>
+      <div class="modo-nombre">Kling 3 Omni</div>
+      <div class="modo-tag">ELEMENTS / CREATIVO</div>
+      <div class="modo-desc">Genera escenas completas desde prompt. Maneja múltiples elementos.</div>
+      <ul class="modo-pros">
+        <li>Múltiples personajes y props</li>
+        <li>Decide composición e iluminación</li>
+        <li>Escenas de acción complejas</li>
+        <li>Creativo, pero no de precisión</li>
+      </ul>
+    </div>
+    <div class="modo-card">
+      <div class="modo-num">©️</div>
+      <div class="modo-nombre">Motion Control</div>
+      <div class="modo-tag">MOCAP SIN TRAJE</div>
+      <div class="modo-desc">Copia el movimiento desde un vídeo real y lo aplica al personaje.</div>
+      <ul class="modo-pros">
+        <li>Ritmo y peso humano naturales</li>
+        <li>Naturalidad de movimiento real</li>
+        <li>Motion capture sin traje ni sensores</li>
+        <li>Articulación de manos mejorada</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🎯 Cuándo Usar Cada Modo</h2>
+
+  <div class="cuando-usar">
+    <div class="cu-card frames">
+      <div class="cu-label">Kling Frames</div>
+      <div class="cu-uso">Cuando tienes control del resultado: sabes exactamente cómo empieza y cómo termina la escena. Personaje específico, pose específica, identidad crítica.</div>
+    </div>
+    <div class="cu-card omni">
+      <div class="cu-label">Kling Omni</div>
+      <div class="cu-uso">Cuando la creatividad manda y puedes aceptar variación: escenas de acción, entornos dinámicos, múltiples personajes interactuando.</div>
+    </div>
+    <div class="cu-card motion">
+      <div class="cu-label">Motion Control</div>
+      <div class="cu-uso">Cuando el movimiento importa más que la pose: baile, caminar natural, gestos fluidos. Usas un vídeo real como referencia de movimiento.</div>
+    </div>
+  </div>
+
+  <div class="vs-grid" style="margin-top:20px;">
+    <div class="novato-box">
+      <div class="vs-label">❌ Error del novato</div>
+      <div class="vs-content">Usar Kling Omni para producción de personajes controlados porque "es más fácil (solo prompt)". El modelo decide composición, iluminación y diseño. El personaje cambia entre escenas. Resultado: inconsistencia visual total.</div>
+    </div>
+    <div class="experto-box">
+      <div class="vs-label">✅ Actúa como experto</div>
+      <div class="vs-content">Para producción controlada siempre Frames. Omni es para exploración creativa o escenas de acción donde la precisión no es crítica. Motion Control para cuando necesitas naturalidad de movimiento sobre todo lo demás.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🖥️ La Interfaz de Kling — Capturas Reales</h2>
+
+  <div class="img-3col">
+    <div class="img-card">
+      <img src="assets/Screen_Shot_30-03-2026_at_11.05.png" alt="Kling AI interfaz generate">
+      <div class="img-label">Pantalla Generate — por defecto pide frame inicial</div>
+    </div>
+    <div class="img-card">
+      <img src="assets/Screen_Shot_30-03-2026_at_11.05_-_2.png" alt="Kling modo solo frame inicial">
+      <div class="img-label">Modo "solo frame inicial" — más libertad creativa</div>
+    </div>
+    <div class="img-card">
+      <img src="assets/Screen_Shot_30-03-2026_at_11.05_-_3.png" alt="Kling con frame final añadido">
+      <div class="img-label">Frame final añadido — modo Frames completo</div>
+    </div>
+  </div>
+
+  <p>Cuando entras en Kling 3.0, por defecto te pide <strong>frame inicial y frame final</strong>. Esto es el modo Frames (modelo Pro). Si solo añades el frame inicial y escribes el prompt de movimiento, tienes más libertad creativa pero menos control — el personaje "decide" cómo llegar a un final que tú no defines.</p>
+</section>
+
+<section>
+  <h2>💡 Trucos Clave</h2>
+  <div class="trucos-list">
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>El modo Frames no limita, controla</strong>Muchos usuarios piensan que el modo Frames "restringe" la creatividad porque el final está predefinido. Al revés: te da el control que necesitas para producción profesional. La creatividad ocurre en Nano Banana Pro, no en Kling.</div>
+    </div>
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>Motion Control es mocap sin traje</strong>Para movimientos naturales (caminar, bailar, gestos), graba un vídeo de referencia tuyo mismo o usa uno de internet. Kling extrae el movimiento y lo aplica al personaje. El entorno del vídeo de referencia no importa — solo se copia el movimiento.</div>
+    </div>
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>Kling 3.0: 4K nativo a 60fps</strong>La versión 3.0 lanzada en febrero 2026 generó vídeo 4K nativo (no upscalado) y 60fps. La diferencia de calidad respecto a versiones anteriores es inmediatamente visible en pantalla grande. Vale la pena usar la versión 3.0 sobre la 2.x para producción final.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🚀 Ampliación Técnica</h2>
+  <div class="ampliacion">
+    <div class="amp-label"><span>+</span>Lo que está detrás de Kling 3.0</div>
+
+    <h3>Quién hace Kling y por qué importa</h3>
+    <p>Kling es desarrollado por <strong>Kuaishou</strong>, la empresa china detrás de la plataforma de vídeo corto Kwai (el competidor de TikTok). Esto significa un equipo de miles de ingenieros con acceso a petabytes de datos de vídeo para entrenamiento. La versión 3.0 fue un salto significativo, no una actualización incremental: cambió el benchmark de lo que significa "vídeo IA de calidad".</p>
+
+    <h3>Por qué el modo Frames funciona para personajes consistentes</h3>
+    <p>El modo Frames trabaja de forma similar al <strong>in-betweening</strong> (intercalado) de la animación tradicional: dado un keyframe inicial y uno final, el sistema calcula los frames intermedios. La ventaja para personajes IA: el modelo no tiene que "inventar" el diseño del personaje — ya lo tiene definido en ambos extremos. Solo tiene que interpolar, lo que es un problema computacionalmente más sencillo y produce resultados más estables.</p>
+
+    <h3>Motion Control — cómo funciona realmente</h3>
+    <p>El Motion Control de Kling extrae el esqueleto de movimiento del vídeo de referencia usando <strong>pose estimation</strong> (estimación de poses). Luego aplica ese esqueleto de movimiento al personaje objetivo. El resultado: el personaje adopta el mismo ritmo, peso y naturalidad del movimiento humano del vídeo de referencia, sin necesitar traje de captura ni sensores. Es especialmente efectivo para movimientos de cuerpo completo, aunque la articulación de manos ha mejorado significativamente en la versión 3.0.</p>
+
+    <h3>✅ Mejores prácticas</h3>
+    <ul class="checklist">
+      <li>Para producción controlada: siempre modo Frames con frame inicial + final bien preparados</li>
+      <li>Para Motion Control: usa vídeos de referencia con buena iluminación y fondo simple para mejor detección de poses</li>
+      <li>Para Omni/Elements: usa el sistema de referencias @personaje para mantener consistencia en escenas creativas</li>
+      <li>Genera siempre 2 clips en paralelo — el tiempo de espera es el mismo que 1 solo clip</li>
+      <li>Exporta en la máxima resolución disponible — el downscale posterior siempre es mejor que upscale</li>
+    </ul>
+  </div>
+</section>
+
+<div class="nav-modulos">
+  <a href="modulo_02.html">← Módulo 02: Nano Banana Pro</a>
+  <a href="modulo_04.html">Módulo 04: Flujo Completo →</a>
+</div>
+
+</div>
+
+<footer>Generado por <strong>Dojo 🥋</strong> — Geniallabs Academy · Módulo 03/04</footer>
+</body>
+</html>

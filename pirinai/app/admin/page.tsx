@@ -1,0 +1,1 @@
+export { default } from "@/app/academia-site/admin/page"

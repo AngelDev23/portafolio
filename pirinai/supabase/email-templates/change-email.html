@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirma tu nuevo correo — Pirinai</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #141418;
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #F7F7F7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    .logo-wrap {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background-color: #1A1E2E;
+      border: 1px solid #3A3F52;
+      border-radius: 16px;
+      padding: 40px 36px;
+    }
+
+    .accent-bar {
+      width: 40px;
+      height: 3px;
+      background: #52D4D4;
+      border-radius: 99px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #F7F7F7;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 15px;
+      color: #A6A6A6;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .change-row {
+      background-color: #25293D;
+      border: 1px solid #3A3F52;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      display: table;
+      width: 100%;
+    }
+
+    .change-row .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A6A6A6;
+      margin-bottom: 4px;
+    }
+
+    .change-row .value {
+      font-size: 14px;
+      color: #F7F7F7;
+      font-weight: 500;
+    }
+
+    .arrow {
+      text-align: center;
+      color: #52D4D4;
+      font-size: 18px;
+      margin: 6px 0;
+    }
+
+    .btn-wrap {
+      text-align: center;
+      margin: 32px 0 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #dc4646;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 36px;
+      border-radius: 8px;
+      box-shadow: 0 0 20px rgba(220,70,70,0.3);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #3A3F52;
+      margin: 28px 0;
+    }
+
+    .fallback {
+      font-size: 13px;
+      color: #A6A6A6;
+      line-height: 1.6;
+    }
+
+    .fallback a {
+      color: #52D4D4;
+      word-break: break-all;
+      text-decoration: none;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 12px;
+      color: #3A3F52;
+      line-height: 1.6;
+    }
+
+    .footer a {
+      color: #3A3F52;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <div class="logo-wrap">
+      <svg width="52" height="52" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="180" height="180" rx="37" fill="#1A1E2E"/>
+        <g style="transform: scale(95%); transform-origin: center">
+          <path fill="#F7F7F7" d="M101.141 53H136.632C151.023 53 162.689 64.6662 162.689 79.0573V112.904H148.112V79.0573C148.112 78.7105 148.098 78.3662 148.072 78.0251L112.581 112.898C112.701 112.902 112.821 112.904 112.941 112.904H148.112V126.672H112.941C98.5504 126.672 86.5638 114.891 86.5638 100.5V66.7434H101.141V100.5C101.141 101.15 101.191 101.792 101.289 102.422L137.56 66.7816C137.255 66.7563 136.945 66.7434 136.632 66.7434H101.141V53Z"/>
+          <path fill="#F7F7F7" d="M65.2926 124.136L14 66.7372H34.6355L64.7495 100.436V66.7372H80.1365V118.47C80.1365 126.278 70.4953 129.958 65.2926 124.136Z"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="card">
+      <div class="accent-bar"></div>
+      <h1>Confirma tu nuevo correo electrónico</h1>
+      <p>Hemos recibido una solicitud para cambiar la dirección de correo asociada a tu cuenta de Pirinai.</p>
+
+      <div class="change-row">
+        <div class="label">Correo actual</div>
+        <div class="value">{{ .Email }}</div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="change-row">
+        <div class="label">Nuevo correo</div>
+        <div class="value">{{ .NewEmail }}</div>
+      </div>
+
+      <p style="margin-top:20px;">Haz clic en el botón para verificar el nuevo correo y completar el cambio.</p>
+
+      <div class="btn-wrap">
+        <a href="{{ .ConfirmationURL }}" class="btn">Confirmar nuevo correo</a>
+      </div>
+
+      <hr class="divider" />
+
+      <p class="fallback">Si el botón no funciona, copia y pega este enlace en tu navegador:</p>
+      <p class="fallback"><a href="{{ .ConfirmationURL }}">{{ .ConfirmationURL }}</a></p>
+    </div>
+
+    <div class="footer">
+      <p>Si no solicitaste este cambio, contacta con nosotros de inmediato.</p>
+      <p style="margin-top:8px;">© 2026 <a href="https://pirinai.com">Pirinai</a> · Andorra</p>
+    </div>
+
+  </div>
+</body>
+</html>

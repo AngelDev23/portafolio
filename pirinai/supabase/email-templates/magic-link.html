@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu enlace de acceso — Pirinai</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #141418;
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #F7F7F7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrapper {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    .logo-wrap {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background-color: #1A1E2E;
+      border: 1px solid #3A3F52;
+      border-radius: 16px;
+      padding: 40px 36px;
+    }
+
+    .icon-wrap {
+      width: 48px;
+      height: 48px;
+      background: rgba(82, 212, 212, 0.1);
+      border: 1px solid rgba(82, 212, 212, 0.25);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #F7F7F7;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 15px;
+      color: #A6A6A6;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .expiry-note {
+      background-color: rgba(220, 70, 70, 0.08);
+      border: 1px solid rgba(220, 70, 70, 0.2);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #dc4646;
+      margin-bottom: 24px;
+    }
+
+    .btn-wrap {
+      text-align: center;
+      margin: 32px 0 24px;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #dc4646;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 36px;
+      border-radius: 8px;
+      box-shadow: 0 0 20px rgba(220,70,70,0.3);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #3A3F52;
+      margin: 28px 0;
+    }
+
+    .fallback {
+      font-size: 13px;
+      color: #A6A6A6;
+      line-height: 1.6;
+    }
+
+    .fallback a {
+      color: #52D4D4;
+      word-break: break-all;
+      text-decoration: none;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 12px;
+      color: #3A3F52;
+      line-height: 1.6;
+    }
+
+    .footer a {
+      color: #3A3F52;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <div class="logo-wrap">
+      <svg width="52" height="52" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="180" height="180" rx="37" fill="#1A1E2E"/>
+        <g style="transform: scale(95%); transform-origin: center">
+          <path fill="#F7F7F7" d="M101.141 53H136.632C151.023 53 162.689 64.6662 162.689 79.0573V112.904H148.112V79.0573C148.112 78.7105 148.098 78.3662 148.072 78.0251L112.581 112.898C112.701 112.902 112.821 112.904 112.941 112.904H148.112V126.672H112.941C98.5504 126.672 86.5638 114.891 86.5638 100.5V66.7434H101.141V100.5C101.141 101.15 101.191 101.792 101.289 102.422L137.56 66.7816C137.255 66.7563 136.945 66.7434 136.632 66.7434H101.141V53Z"/>
+          <path fill="#F7F7F7" d="M65.2926 124.136L14 66.7372H34.6355L64.7495 100.436V66.7372H80.1365V118.47C80.1365 126.278 70.4953 129.958 65.2926 124.136Z"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="card">
+      <!-- Lock icon inline SVG -->
+      <div class="icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 3L21 9M21 9V3M21 9H15" stroke="#52D4D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M3 12H21M3 12C3 16.9706 7.02944 21 12 21C16.9706 21 21 16.9706 21 12" stroke="#52D4D4" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <h1>Tu enlace de acceso a Pirinai</h1>
+      <p>Has solicitado un enlace mágico para iniciar sesión sin contraseña. Haz clic en el botón a continuación para acceder a tu cuenta.</p>
+
+      <div class="expiry-note">
+        Este enlace es de un solo uso y caduca en <strong>1 hora</strong>.
+      </div>
+
+      <div class="btn-wrap">
+        <a href="{{ .ConfirmationURL }}" class="btn">Iniciar sesión</a>
+      </div>
+
+      <hr class="divider" />
+
+      <p class="fallback">Si el botón no funciona, copia y pega este enlace en tu navegador:</p>
+      <p class="fallback"><a href="{{ .ConfirmationURL }}">{{ .ConfirmationURL }}</a></p>
+    </div>
+
+    <div class="footer">
+      <p>Si no solicitaste este enlace, ignora este correo. Tu cuenta está segura.</p>
+      <p style="margin-top:8px;">© 2026 <a href="https://pirinai.com">Pirinai</a> · Andorra</p>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo 02 — Nano Banana Pro: La Base Visual | Geniallabs Dojo</title>
+<style>
+  :root {
+    --negro: #0f0f0f; --gris-oscuro: #1a1a1a; --gris: #2a2a2a; --gris-borde: #333;
+    --blanco: #f0f0f0; --blanco-suave: #aaaaaa; --amarillo: #f5c518; --verde: #00c97a;
+    --rojo: #ff4545; --azul: #4dabf7; --morado: #cc5de8; --naranja: #ff922b;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--negro); color: var(--blanco); font-family: var(--font); line-height: 1.7; }
+
+  .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); border-bottom: 2px solid var(--amarillo); padding: 50px 40px 36px; text-align: center; }
+  .nav-back { display: inline-block; margin-bottom: 16px; color: var(--amarillo); text-decoration: none; font-size: 0.82rem; font-weight: 700; }
+  .hero .badge { display: inline-block; background: var(--amarillo); color: var(--negro); font-weight: 800; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; margin-bottom: 16px; }
+  .hero h1 { font-size: 2.2rem; font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+  .hero h1 span { color: var(--amarillo); }
+  .hero .subtitle { color: var(--blanco-suave); font-size: 1rem; max-width: 600px; margin: 0 auto; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 44px 0; border-bottom: 1px solid var(--gris-borde); }
+  h2 { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  h2::after { content: ''; flex: 1; height: 1px; background: var(--gris-borde); }
+  h3 { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; margin-top: 22px; }
+  p { color: var(--blanco-suave); font-size: 0.92rem; margin-bottom: 14px; }
+  strong { color: var(--blanco); }
+
+  .intro-box { background: linear-gradient(135deg, rgba(245,197,24,0.08), rgba(77,171,247,0.06)); border: 1px solid rgba(245,197,24,0.25); border-radius: 12px; padding: 24px; margin-bottom: 28px; }
+  .intro-box .objetivo-label { font-size: 0.65rem; font-weight: 900; color: var(--amarillo); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+  .intro-box p { color: var(--blanco); font-size: 0.94rem; }
+
+  .prompt-box { background: #0d1117; border: 1px solid #30363d; border-left: 3px solid var(--verde); border-radius: 8px; padding: 16px; margin: 12px 0; }
+  .prompt-label { font-size: 0.65rem; font-weight: 700; color: var(--verde); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
+  .prompt-box pre { font-family: 'Consolas', 'Monaco', monospace; font-size: 0.82rem; color: #e6edf3; white-space: pre-wrap; word-break: break-word; line-height: 1.5; }
+  .prompt-nota { font-size: 0.78rem; color: var(--naranja); margin-top: 10px; padding-top: 10px; border-top: 1px solid #30363d; }
+
+  .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  @media (max-width: 600px) { .vs-grid { grid-template-columns: 1fr; } }
+  .novato-box { background: rgba(255,69,69,0.08); border: 1px solid rgba(255,69,69,0.3); border-radius: 10px; padding: 18px; }
+  .experto-box { background: rgba(0,201,122,0.08); border: 1px solid rgba(0,201,122,0.3); border-radius: 10px; padding: 18px; }
+  .vs-label { font-size: 0.65rem; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .novato-box .vs-label { color: var(--rojo); }
+  .experto-box .vs-label { color: var(--verde); }
+  .vs-content { font-size: 0.88rem; color: var(--blanco-suave); line-height: 1.5; }
+
+  .trucos-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+  .truco { display: flex; gap: 12px; align-items: flex-start; background: var(--gris-oscuro); border-radius: 8px; padding: 12px 14px; border-left: 3px solid var(--amarillo); }
+  .truco-ico { font-size: 1.1rem; flex-shrink: 0; }
+  .truco-txt { font-size: 0.88rem; color: var(--blanco-suave); }
+  .truco-txt strong { color: var(--blanco); display: block; margin-bottom: 2px; }
+
+  .img-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  @media (max-width: 600px) { .img-2col { grid-template-columns: 1fr; } }
+  .img-card { border-radius: 8px; overflow: hidden; background: var(--gris); border: 1px solid var(--gris-borde); }
+  .img-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  .img-card .img-label { font-size: 0.72rem; color: var(--blanco-suave); padding: 8px 10px; }
+
+  .material-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0; }
+  @media (max-width: 500px) { .material-grid { grid-template-columns: 1fr 1fr; } }
+  .material-card { background: var(--gris-oscuro); border: 1px solid var(--gris-borde); border-radius: 8px; padding: 14px; text-align: center; }
+  .material-card .m-ico { font-size: 1.6rem; margin-bottom: 6px; }
+  .material-card .m-nombre { font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+  .material-card .m-desc { font-size: 0.72rem; color: var(--blanco-suave); }
+
+  .ampliacion { background: var(--gris-oscuro); border: 1px solid var(--gris-borde); border-radius: 12px; padding: 24px; margin-top: 24px; }
+  .amp-label { font-size: 0.65rem; font-weight: 900; color: var(--morado); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 16px; }
+  .amp-label span { background: var(--morado); color: white; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 14px 0; }
+  .checklist li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; color: var(--blanco-suave); }
+  .checklist li::before { content: '✅'; flex-shrink: 0; }
+
+  footer { text-align: center; padding: 40px 24px; color: var(--blanco-suave); font-size: 0.8rem; }
+  footer strong { color: var(--amarillo); }
+  .nav-modulos { display: flex; justify-content: space-between; padding: 30px 0; }
+  .nav-modulos a { color: var(--amarillo); text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="nav-back" href="index.html">← Volver al índice</a>
+  <div class="badge">🥋 Módulo 02 de 04</div>
+  <h1>Nano Banana Pro:<br><span>La Base Visual</span></h1>
+  <p class="subtitle">SSS, materiales y consistencia. El secreto por el que las imágenes parecen fotogramas de una animación real.</p>
+</div>
+
+<div class="container">
+
+<section>
+  <div class="intro-box">
+    <div class="objetivo-label">🎯 Lo que vas a aprender</div>
+    <p>Qué hace que Nano Banana Pro sea ideal para producción de animación, qué es el SSS y por qué cambia todo, y cómo generar los frames de alta calidad que Kling necesita para animar sin romper el personaje.</p>
+  </div>
+</section>
+
+<section>
+  <h2>🔬 Por Qué Nano Banana Pro</h2>
+  <p>No se usa Nano Banana Pro "porque está de moda". Se usa porque <strong>tiene propiedades técnicas específicas</strong> que lo hacen ideal para producción de animación. La clave es que mantiene propiedades físicas del look consistentes entre generaciones.</p>
+
+  <h3>SSS — Subsurface Scattering</h3>
+  <p>El SSS es el efecto por el cual la luz no rebota solo en la superficie de la piel, sino que <strong>penetra ligeramente, se dispersa dentro del material y vuelve a salir</strong>. El resultado visible es ese aspecto suave, translúcido y "vivo" que especialmente se nota en mejillas, nariz y orejas.</p>
+
+  <div class="material-grid">
+    <div class="material-card">
+      <div class="m-ico">✨</div>
+      <div class="m-nombre">Sin SSS</div>
+      <div class="m-desc">La piel parece plástico. Superficie opaca, sin vida, sin calidez</div>
+    </div>
+    <div class="material-card">
+      <div class="m-ico">🌟</div>
+      <div class="m-nombre">Con SSS</div>
+      <div class="m-desc">La piel parece orgánica. Translúcida, viva, con calidez real en las mejillas</div>
+    </div>
+    <div class="material-card">
+      <div class="m-ico">🎬</div>
+      <div class="m-nombre">En animación</div>
+      <div class="m-desc">Kling preserva el SSS entre frames. El efecto se mantiene en movimiento</div>
+    </div>
+  </div>
+
+  <h3>El resto de materiales que importan</h3>
+  <div class="material-grid">
+    <div class="material-card">
+      <div class="m-ico">👕</div>
+      <div class="m-nombre">Tela (fabric cloth)</div>
+      <div class="m-desc">Fibrosa, mate, con pliegues naturales y caída realista</div>
+    </div>
+    <div class="material-card">
+      <div class="m-ico">🧥</div>
+      <div class="m-nombre">Cuero (soft leather)</div>
+      <div class="m-desc">Reflexión suave, ligeramente brillante, sin ser espejo</div>
+    </div>
+    <div class="material-card">
+      <div class="m-ico">💎</div>
+      <div class="m-nombre">Matte finish</div>
+      <div class="m-desc">Sin reflejos especulares, acabado difuso limpio para ropa</div>
+    </div>
+  </div>
+
+  <p>La razón de definir los materiales explícitamente en el prompt: <strong>cuando Kling anima el personaje, respeta esos materiales</strong>. Tela que se mueve como tela, pelo que tiene volumen, piel con SSS que se mantiene en cada frame. Sin esta definición, el movimiento "rompe" los materiales.</p>
+</section>
+
+<section>
+  <h2>📸 Los Frames del Proceso Real</h2>
+  <p>Así lucen los dos frames generados con Nano Banana Pro para el proyecto Victoria — el personaje de demostración del curso:</p>
+
+  <div class="img-2col">
+    <div class="img-card">
+      <img src="assets/Victoria_Frame_2.webp" alt="Victoria Frame Final — Pose de Victoria">
+      <div class="img-label">🏆 Frame FINAL — Pose de victoria (creado primero)</div>
+    </div>
+    <div class="img-card">
+      <img src="assets/Victoria_Frame_1.webp" alt="Victoria Frame Inicial — Posición neutra">
+      <div class="img-label">😐 Frame INICIAL — Posición neutra (creado después)</div>
+    </div>
+  </div>
+
+  <p>Fíjate en la coherencia entre ambas imágenes: mismo personaje, mismo fondo, misma iluminación, mismos materiales. Esto es lo que le da a Kling la información suficiente para interpolar el movimiento sin inventarse nada.</p>
+</section>
+
+<section>
+  <h2>📝 Los Prompts Reales del Proyecto</h2>
+
+  <h3>Prompt para el Frame Final (pose de victoria)</h3>
+  <div class="prompt-box">
+    <div class="prompt-label">📝 Prompt real usado — Victoria Frame 2 (FINAL)</div>
+    <pre>insertar personaje 3D stylized basado en model sheet, mantener EXACTAMENTE proporciones, rostro, peinado, colores y diseño original, ojos grandes verdes, pelo rosa con volumen definido y mechones suaves, diadema azul, capa rosa con tela suave, ropa con materiales definidos (fabric cloth, soft leather, matte finish)
+
+NO modificar el fondo, mantener EXACTAMENTE la imagen de fondo original, misma composición, mismo encuadre vertical, misma iluminación base, no alterar posición de cámara ni elementos del entorno
+
+personaje centrado sobre superficie coherente con el entorno, integración realista con contact shadows y ambient occlusion, escala correcta respecto al entorno
+
+pose de victoria, brazos levantados haciendo gesto de paz con ambas manos, expresión facial feliz con sonrisa amplia, ojos abiertos con brillo
+
+iluminación cinematográfica coherente con el fondo, warm key light, soft global illumination, bounce light, rim light en contorno del pelo y orejas, subsurface scattering en piel (SSS), reflejos suaves en materiales, coherencia total con la luz existente
+
+render 3D de alta calidad, ultra detailed, clean geometry, no artifacts, no deformation, no extra fingers, consistent character design, physically based rendering (PBR), cinematic quality</pre>
+    <div class="prompt-nota">⚠️ Entradas usadas: frame con pose de victoria + hoja de personaje (ambas como referencia de imagen)</div>
+  </div>
+
+  <h3>Prompt para el Frame Inicial (posición neutra)</h3>
+  <div class="prompt-box">
+    <div class="prompt-label">📝 Prompt real usado — Victoria Frame 1 (INICIAL)</div>
+    <pre>personaje en la misma posición anterior, brazos abajo relajados, expresión neutra, mantener diseño y fondo exactamente igual</pre>
+    <div class="prompt-nota">💡 NOTA del autor: en este caso se dio como entrada a Nano Banana Pro tanto el frame con la pose de victoria como la hoja de personaje (importantísima a partir de ahora en adelante). Prompt ultra sencillo que funcionó bien — si fallara, habría que especificar más.</div>
+  </div>
+
+  <div class="vs-grid">
+    <div class="novato-box">
+      <div class="vs-label">❌ Error del novato</div>
+      <div class="vs-content">Escribir el prompt del frame inicial desde cero, describiendo el personaje de nuevo. El modelo puede interpretarlo diferente y generar un personaje distinto. Además, olvidarse de incluir la hoja de personaje como referencia de imagen.</div>
+    </div>
+    <div class="experto-box">
+      <div class="vs-label">✅ Actúa como experto</div>
+      <div class="vs-content">Usa el frame final como base y pide solo los cambios: "misma posición, brazos abajo, expresión neutra, mantener diseño y fondo exactamente igual". El modelo parte del resultado conocido y solo cambia lo que le pides. Incluye siempre la hoja de personaje.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>💡 Trucos Clave</h2>
+  <div class="trucos-list">
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>La hoja de personaje es el documento de referencia permanente</strong>Desde el momento en que la generas, la hoja de personaje va como imagen de entrada en TODOS los prompts siguientes. Es lo que "ancla" el diseño del personaje.</div>
+    </div>
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>SSS, PBR y los materiales en el prompt, no son decoración</strong>Incluir "subsurface scattering en piel (SSS)", "physically based rendering (PBR)" y los materiales explícitos hace que el render salga con propiedades físicas reales que Kling respetará al animar.</div>
+    </div>
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>Prompt simple del frame inicial funciona mejor</strong>Para el frame inicial, un prompt corto ("misma posición, brazos abajo, expresión neutra, mantener diseño y fondo exactamente igual") tiende a funcionar mejor que uno largo. Menos instrucciones = menos margen para desviarse del diseño.</div>
+    </div>
+    <div class="truco">
+      <div class="truco-ico">💡</div>
+      <div class="truco-txt"><strong>Iluminación coherente entre frames es obligatorio</strong>Si el frame inicial tiene warm key light desde la izquierda y el final tiene iluminación fría desde la derecha, Kling va a hacer una transición de iluminación extraña. Usa siempre la misma descripción de iluminación en ambos frames.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>🚀 Ampliación Técnica</h2>
+  <div class="ampliacion">
+    <div class="amp-label"><span>+</span>Contexto técnico y mejores prácticas del sector</div>
+
+    <h3>Cómo funciona la consistencia de personaje en Nano Banana Pro</h3>
+    <p>Nano Banana Pro (Google's Gemini-based image model) utiliza un sistema de <strong>identity locking</strong> basado en el contexto del chat. Al proporcionar la hoja de personaje como imagen de referencia, el modelo "registra" los rasgos definitivos: proporciones, colores, estructura facial. Cada generación posterior dentro de la sesión usa ese registro como ancla.</p>
+    <p>La técnica profesional recomendada: generar la hoja de personaje como primer paso, darle un nombre en el chat ("este es el personaje Victoria"), y referenciarla en cada prompt posterior. Esto activa el context locking y produce resultados más consistentes que simplemente describir el personaje de nuevo.</p>
+
+    <h3>PBR (Physically Based Rendering) — por qué importa en vídeo</h3>
+    <p>PBR es el estándar de render en la industria de videojuegos y CGI modernos. Las superficies tienen propiedades físicas definidas (roughness, metallic, specular) que determinan cómo interactúan con la luz. Cuando pides PBR en el prompt, el modelo genera materiales con estas propiedades, lo que significa que Kling puede calcular cómo esos materiales se comportarán durante el movimiento con mayor coherencia.</p>
+
+    <h3>Expression sheets — el paso siguiente</h3>
+    <p>Una vez tienes la hoja de personaje, el siguiente nivel es generar una <strong>expression sheet</strong>: el mismo personaje con 6-8 expresiones faciales distintas (neutral, alegre, sorprendido, triste, enfadado, etc.). Esto te permite, en el futuro, crear animaciones donde el personaje expresa emociones específicas con precisión.</p>
+
+    <h3>✅ Mejores prácticas</h3>
+    <ul class="checklist">
+      <li>Genera la hoja de personaje en fondo neutro (blanco o gris claro) para máxima flexibilidad</li>
+      <li>Incluye mínimo 3 vistas en la hoja de personaje: frontal, lateral (90°), trasera</li>
+      <li>Define explícitamente los materiales de cada parte del vestuario en el primer prompt</li>
+      <li>Guarda siempre el seed del frame que más te gusta — te permite regenerar variaciones similares</li>
+      <li>Para el fondo, elige o crea una imagen con iluminación coherente con el personaje que vas a insertar</li>
+    </ul>
+  </div>
+</section>
+
+<div class="nav-modulos">
+  <a href="modulo_01.html">← Módulo 01: El Sistema</a>
+  <a href="modulo_03.html">Módulo 03: Kling AI 3.0 →</a>
+</div>
+
+</div>
+
+<footer>Generado por <strong>Dojo 🥋</strong> — Geniallabs Academy · Módulo 02/04</footer>
+</body>
+</html>

@@ -1,0 +1,1342 @@
+/* Academia-specific CSS variable overrides and custom animations.
+   Do NOT re-import tailwindcss here — it is already imported by app/globals.css. */
+
+:root {
+  /* Pirinai — azul-noche con tinte púrpura (#0A0418) */
+  --background: #0A0418;
+  --foreground: #F4F1F7;
+
+  /* Superficies por elevación (tinte púrpura) */
+  --card: #150B28;
+  --card-foreground: #F4F1F7;
+
+  --popover: #110820;
+  --popover-foreground: #F4F1F7;
+
+  /* Primary — magenta neón Pirinai (#FF1A8C) */
+  --primary: #FF1A8C;
+  --primary-foreground: #FFFFFF;
+
+  /* Secondary — superficie púrpura */
+  --secondary: #1C1133;
+  --secondary-foreground: #F4F1F7;
+
+  --muted: #181029;
+  --muted-foreground: #A99BC0;
+
+  /* Accent — cian eléctrico, segundo neón (#00E5FF) */
+  --accent: #00E5FF;
+  --accent-foreground: #06121A;
+
+  /* Destructive states */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+
+  /* Borders / inputs / ring */
+  --border: #2A1C44;
+  --input: #1C1133;
+  --ring: #FF1A8C;
+
+  /* Chart — espectro magenta / cian / violeta */
+  --chart-1: #FF1A8C;
+  --chart-2: #00E5FF;
+  --chart-3: #B8006A;
+  --chart-4: #8A2BE2;
+  --chart-5: #5A3A8A;
+
+  --radius: 0.75rem;
+
+  /* Sidebar */
+  --sidebar: #110820;
+  --sidebar-foreground: #F4F1F7;
+  --sidebar-primary: #FF1A8C;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1C1133;
+  --sidebar-accent-foreground: #F4F1F7;
+  --sidebar-border: #2A1C44;
+  --sidebar-ring: #FF1A8C;
+
+  /* Glow — magenta / cian (la estructura se revisa en fase 2) */
+  --glow-primary: rgba(255, 26, 140, 0.30);
+  --glow-accent: rgba(0, 229, 255, 0.22);
+  --glow-cyan: rgba(0, 229, 255, 0.25);
+}
+
+.dark {
+  --background: #0A0418;
+  --foreground: #F4F1F7;
+  --card: #150B28;
+  --card-foreground: #F4F1F7;
+  --popover: #110820;
+  --popover-foreground: #F4F1F7;
+  --primary: #FF1A8C;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1C1133;
+  --secondary-foreground: #F4F1F7;
+  --muted: #181029;
+  --muted-foreground: #A99BC0;
+  --accent: #00E5FF;
+  --accent-foreground: #06121A;
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: #2A1C44;
+  --input: #1C1133;
+  --ring: #FF1A8C;
+  --chart-1: #FF1A8C;
+  --chart-2: #00E5FF;
+  --chart-3: #B8006A;
+  --chart-4: #8A2BE2;
+  --chart-5: #5A3A8A;
+  --sidebar: #110820;
+  --sidebar-foreground: #F4F1F7;
+  --sidebar-primary: #FF1A8C;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1C1133;
+  --sidebar-accent-foreground: #F4F1F7;
+  --sidebar-border: #2A1C44;
+  --sidebar-ring: #FF1A8C;
+}
+
+/* Custom animations for neural network effect */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  25% { transform: translateY(-10px) translateX(5px); }
+  50% { transform: translateY(-5px) translateX(-5px); }
+  75% { transform: translateY(-15px) translateX(3px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(10px, -10px); }
+  50% { transform: translate(-5px, 5px); }
+  75% { transform: translate(-10px, -5px); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes line-draw {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift 20s ease-in-out infinite;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+/* Orbital hero animations */
+@keyframes orbit-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes orbit-spin-self {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes orbit-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-3px) scale(1.04); }
+}
+
+.orbit-ring {
+  animation-name: orbit-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.orbit-counter {
+  animation-name: orbit-spin-self;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.orbit-breathe {
+  animation: orbit-breathe 6s ease-in-out infinite;
+}
+
+/* Horizontal marquee for logo strips */
+@keyframes orbit-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.orbit-marquee {
+  display: flex;
+  width: max-content;
+  animation: orbit-marquee linear infinite;
+  will-change: transform;
+}
+
+.orbit-marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+          mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring,
+  .orbit-counter,
+  .orbit-breathe,
+  .orbit-marquee {
+    animation: none;
+  }
+}
+
+
+/* Línea de escaneo horizontal — descarga lenta tipo 'AI rendering' */
+@keyframes clipping-diffuse-scan {
+  0%   { transform: translateY(-110%); opacity: 0; }
+  20%  { opacity: 0.55; }
+  80%  { opacity: 0.45; }
+  100% { transform: translateY(115%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Sin denoise teatral: aparecer limpio y ya. */
+  [data-clipping-diffuse] {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  [data-clipping-noise],
+  [data-clipping-scan] {
+    display: none !important;
+  }
+}
+
+/* Display font (titulares) — Geist. Body sigue en Inter. */
+.font-display {
+  font-family: var(--font-display), 'Geist Fallback', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Glass morphism utilities */
+.glass {
+  background: oklch(0.12 0.008 260 / 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid oklch(0.3 0.02 260 / 0.3);
+}
+
+.glass-strong {
+  background: oklch(0.1 0.006 260 / 0.8);
+  backdrop-filter: blur(30px);
+  border: 1px solid oklch(0.35 0.02 260 / 0.4);
+}
+
+/* Glow effects */
+.glow-primary {
+  box-shadow: 0 0 30px var(--glow-primary), 0 0 60px var(--glow-primary);
+}
+
+.glow-accent {
+  box-shadow: 0 0 30px var(--glow-accent), 0 0 60px var(--glow-accent);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 20px var(--glow-cyan);
+}
+
+.text-glow {
+  text-shadow: 0 0 30px var(--glow-primary);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #FF1A8C, #A855F7 55%, #00E5FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card de marca: cristal oscuro con borde de gradiente magenta→violeta→cian. */
+.gcard {
+  background:
+    linear-gradient(rgba(12, 9, 22, 0.72), rgba(12, 9, 22, 0.72)) padding-box,
+    linear-gradient(135deg, #FF1A8C, #A855F7 55%, #00E5FF) border-box;
+  border: 1px solid transparent;
+  backdrop-filter: blur(12px);
+}
+
+/* Rocket launch animations (FinalCTA) */
+@keyframes rocket-launch {
+  0% {
+    transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+    opacity: 1;
+  }
+  10% {
+    transform: translate(-50%, -50%) translateY(-8px) rotate(-12deg) scale(1.25);
+    opacity: 1;
+  }
+  35% {
+    transform: translate(-50%, -50%) translateY(-35vh) rotate(-6deg) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translateY(-130vh) rotate(8deg) scale(0.35);
+    opacity: 0;
+  }
+}
+
+@keyframes rocket-smoke {
+  0% {
+    transform: translate(-50%, -50%) scale(0.25);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(-50%, -30%) scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, 60%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes rocket-recoil {
+  0%, 100% { transform: translateY(0); }
+  20% { transform: translateY(6px); }
+  60% { transform: translateY(-2px); }
+}
+
+/* Neural network grid background */
+.neural-grid {
+  background-image: 
+    radial-gradient(circle at 25% 25%, oklch(0.7 0.18 230 / 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, oklch(0.65 0.2 280 / 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, oklch(0.75 0.15 195 / 0.02) 0%, transparent 40%);
+}
+
+/* ─── Blog prose ──────────────────────────────────────────────────────────
+   Estilos para el HTML rendered desde markdown en /blog/[slug]. Tipografía
+   cómoda para lectura larga, jerarquía clara, code blocks legibles.
+*/
+.blog-prose {
+  color: oklch(0.85 0.01 260);
+  line-height: 1.75;
+  font-size: 1.0625rem;
+  max-width: 70ch;
+}
+.blog-prose > * + * {
+  margin-top: 1.25em;
+}
+.blog-prose h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: oklch(0.95 0 0);
+  margin-top: 2em;
+  line-height: 1.2;
+}
+.blog-prose h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: oklch(0.95 0 0);
+  margin-top: 2em;
+  line-height: 1.25;
+}
+.blog-prose h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: oklch(0.95 0 0);
+  margin-top: 1.75em;
+}
+.blog-prose h4 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: oklch(0.92 0 0);
+  margin-top: 1.5em;
+}
+.blog-prose p {
+  color: oklch(0.85 0.01 260);
+}
+.blog-prose a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.blog-prose a:hover {
+  color: var(--accent);
+}
+.blog-prose strong {
+  color: oklch(0.95 0 0);
+  font-weight: 600;
+}
+.blog-prose em {
+  color: oklch(0.9 0.005 260);
+}
+.blog-prose ul,
+.blog-prose ol {
+  padding-left: 1.5em;
+}
+.blog-prose ul {
+  list-style: disc;
+}
+.blog-prose ol {
+  list-style: decimal;
+}
+.blog-prose li {
+  margin-top: 0.4em;
+}
+.blog-prose li::marker {
+  color: oklch(0.5 0.05 260);
+}
+.blog-prose blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 1em;
+  font-style: italic;
+  color: oklch(0.75 0.01 260);
+  margin-left: 0;
+  background: oklch(0.7 0.18 230 / 0.04);
+  padding-top: 0.75em;
+  padding-bottom: 0.75em;
+  padding-right: 1em;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.blog-prose code {
+  background: oklch(0.18 0.005 260);
+  color: oklch(0.92 0.01 195);
+  padding: 0.15em 0.4em;
+  border-radius: 0.3rem;
+  font-size: 0.9em;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+.blog-prose pre {
+  background: oklch(0.1 0.005 260);
+  border: 1px solid oklch(0.2 0.005 260);
+  padding: 1.25em;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.blog-prose pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: oklch(0.9 0.005 260);
+  font-size: inherit;
+}
+.blog-prose img {
+  border-radius: 0.75rem;
+  border: 1px solid oklch(0.2 0.005 260);
+  max-width: 100%;
+  height: auto;
+}
+.blog-prose hr {
+  border: none;
+  border-top: 1px solid oklch(0.2 0.005 260);
+  margin: 2.5em 0;
+}
+.blog-prose table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9375rem;
+}
+.blog-prose th,
+.blog-prose td {
+  border: 1px solid oklch(0.2 0.005 260);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+.blog-prose th {
+  background: oklch(0.12 0.005 260);
+  font-weight: 600;
+  color: oklch(0.95 0 0);
+}
+.blog-prose :is(h1, h2, h3, h4):first-child {
+  margin-top: 0;
+}
+
+/* ─── Callouts (GFM alerts) ───────────────────────────────────────────── */
+.blog-prose .callout {
+  margin: 1.75em 0;
+  padding: 1em 1.25em;
+  border-radius: 0.75rem;
+  border-left: 3px solid;
+  background: oklch(0.12 0.005 260);
+  position: relative;
+}
+.blog-prose .callout-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4em;
+}
+.blog-prose .callout-body > *:first-child { margin-top: 0; }
+.blog-prose .callout-body > *:last-child { margin-bottom: 0; }
+.blog-prose .callout-body > * + * { margin-top: 0.75em; }
+
+.blog-prose .callout-note {
+  border-left-color: oklch(0.7 0.18 230);
+  background: oklch(0.7 0.18 230 / 0.06);
+}
+.blog-prose .callout-note .callout-label { color: oklch(0.78 0.16 230); }
+
+.blog-prose .callout-tip {
+  border-left-color: oklch(0.7 0.18 150);
+  background: oklch(0.7 0.18 150 / 0.06);
+}
+.blog-prose .callout-tip .callout-label { color: oklch(0.78 0.16 150); }
+
+.blog-prose .callout-important {
+  border-left-color: oklch(0.65 0.2 280);
+  background: oklch(0.65 0.2 280 / 0.07);
+}
+.blog-prose .callout-important .callout-label { color: oklch(0.78 0.18 280); }
+
+.blog-prose .callout-warning {
+  border-left-color: oklch(0.78 0.16 75);
+  background: oklch(0.78 0.16 75 / 0.07);
+}
+.blog-prose .callout-warning .callout-label { color: oklch(0.82 0.14 75); }
+
+.blog-prose .callout-caution {
+  border-left-color: oklch(0.65 0.2 25);
+  background: oklch(0.65 0.2 25 / 0.07);
+}
+.blog-prose .callout-caution .callout-label { color: oklch(0.75 0.18 25); }
+
+/* ─── Compare directive (side-by-side) ────────────────────────────────── */
+.blog-prose .compare-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25em;
+  margin: 2em 0;
+  padding: 0;
+}
+.blog-prose .compare-block > * {
+  padding: 1em 1.25em;
+  border-radius: 0.75rem;
+  border: 1px solid oklch(0.2 0.005 260);
+  background: oklch(0.1 0.005 260);
+}
+.blog-prose .compare-block > * > *:first-child { margin-top: 0; }
+.blog-prose .compare-block > * > *:last-child { margin-bottom: 0; }
+.blog-prose .compare-block h2,
+.blog-prose .compare-block h3 {
+  margin-top: 0;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  color: oklch(0.95 0 0);
+}
+@media (max-width: 640px) {
+  .blog-prose .compare-block { grid-template-columns: 1fr; }
+}
+
+/* ─── Pull quote directive ────────────────────────────────────────────── */
+.blog-prose .pull-quote {
+  margin: 2.5em -0.5em;
+  padding: 1.5em 1.75em;
+  border-left: none;
+  border-radius: 1rem;
+  background: linear-gradient(
+    135deg,
+    oklch(0.7 0.18 230 / 0.05) 0%,
+    oklch(0.65 0.2 280 / 0.05) 100%
+  );
+  font-style: normal;
+  font-size: 1.4rem;
+  line-height: 1.4;
+  color: oklch(0.95 0 0);
+  font-weight: 500;
+  position: relative;
+}
+.blog-prose .pull-quote::before {
+  content: "\201C";
+  position: absolute;
+  top: -0.1em;
+  left: 0.3em;
+  font-size: 4rem;
+  line-height: 1;
+  color: oklch(0.7 0.18 230 / 0.25);
+  font-family: Georgia, serif;
+}
+.blog-prose .pull-quote > p { margin: 0; }
+.blog-prose .pull-quote .quote-author {
+  display: block;
+  margin-top: 0.75em;
+  font-size: 0.875rem;
+  font-style: normal;
+  font-weight: 600;
+  color: oklch(0.65 0.05 260);
+  letter-spacing: 0.02em;
+}
+
+/* ─── Shiki overrides (Shiki emite <pre style="..."> con bg propio) ──── */
+.blog-prose pre.shiki {
+  background: oklch(0.06 0.005 260) !important;
+  border: 1px solid oklch(0.18 0.005 260);
+  border-radius: 0.75rem;
+  padding: 1.25em;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 1.5em 0;
+}
+.blog-prose pre.shiki code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  display: block;
+}
+
+/* ─── Mermaid (passthrough server, render client-side) ───────────────── */
+.blog-prose pre.mermaid {
+  background: oklch(0.06 0.005 260);
+  border: 1px solid oklch(0.18 0.005 260);
+  border-radius: 0.75rem;
+  padding: 1.5em;
+  margin: 1.75em 0;
+  overflow-x: auto;
+  text-align: center;
+  /* mientras carga el SVG, mostramos la fuente en mono */
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.8rem;
+  color: oklch(0.5 0.02 260);
+}
+.blog-prose pre.mermaid[data-rendered="true"] {
+  /* tras render, el SVG ocupa el espacio */
+  font-family: inherit;
+  font-size: inherit;
+}
+.blog-prose pre.mermaid[data-rendered="true"] > svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ─── Paper surface (/blog/[slug] redesigned) ─────────────────────────────
+   El article body de un post se renderiza sobre un surface claro que se
+   apoya por encima de la galaxia. Re-tonifica todas las clases internas
+   (.blog-prose, .callout, .source-card, etc.) para fondo claro.
+   El masthead, back-link y related posts viven FUERA del paper, en zona
+   oscura como el resto del site.
+*/
+
+.blog-paper {
+  --paper-bg: oklch(0.96 0.005 75);
+  --paper-soft: oklch(0.93 0.008 75);
+  --paper-ink: oklch(0.18 0.02 260);
+  --paper-ink-soft: oklch(0.32 0.015 260);
+  --paper-muted: oklch(0.5 0.005 260);
+  --paper-border: oklch(0.86 0.008 75);
+  --paper-rule: oklch(0.82 0.01 75);
+  --paper-link: oklch(0.5 0.18 230);
+  --paper-link-hover: oklch(0.42 0.2 230);
+  --paper-accent: oklch(0.55 0.2 280);
+
+  background: var(--paper-bg);
+  color: var(--paper-ink);
+  border: 1px solid var(--paper-border);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
+  padding: 2.5rem 2rem;
+}
+
+@media (min-width: 640px) {
+  .blog-paper { padding: 3.5rem 3rem; }
+}
+@media (min-width: 1024px) {
+  .blog-paper { padding: 4.5rem 4rem; }
+}
+
+/* Header del article dentro del paper */
+.blog-paper-header { color: var(--paper-ink); }
+.blog-paper-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper-muted);
+}
+.blog-paper-eyebrow .accent { color: var(--paper-link); }
+.blog-paper h1.blog-paper-title {
+  color: var(--paper-ink);
+  font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-top: 1.25rem;
+  text-wrap: balance;
+}
+.blog-paper-excerpt {
+  color: var(--paper-ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  margin-top: 1.25rem;
+  max-width: 56ch;
+}
+.blog-paper-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--paper-rule);
+  font-size: 0.875rem;
+  color: var(--paper-muted);
+}
+.blog-paper-byline strong { color: var(--paper-ink); font-weight: 600; }
+.blog-paper-cover {
+  margin: 2rem -0.5rem 0;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--paper-rule);
+}
+.blog-paper-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* Sobre el paper: override de .blog-prose */
+.blog-paper .blog-prose { color: var(--paper-ink-soft); }
+.blog-paper .blog-prose h1,
+.blog-paper .blog-prose h2,
+.blog-paper .blog-prose h3,
+.blog-paper .blog-prose h4 { color: var(--paper-ink); }
+.blog-paper .blog-prose p { color: var(--paper-ink-soft); }
+.blog-paper .blog-prose strong { color: var(--paper-ink); }
+.blog-paper .blog-prose em { color: var(--paper-ink); }
+.blog-paper .blog-prose a {
+  color: var(--paper-link);
+  text-decoration-color: oklch(0.5 0.18 230 / 0.4);
+}
+.blog-paper .blog-prose a:hover { color: var(--paper-link-hover); }
+.blog-paper .blog-prose li::marker { color: var(--paper-muted); }
+.blog-paper .blog-prose hr { border-top-color: var(--paper-rule); }
+
+.blog-paper .blog-prose code {
+  background: oklch(0.91 0.01 75);
+  color: oklch(0.35 0.12 280);
+  border: 1px solid oklch(0.85 0.012 75);
+}
+.blog-paper .blog-prose pre.shiki,
+.blog-paper .blog-prose pre.mermaid {
+  background: var(--paper-soft) !important;
+  border-color: var(--paper-rule);
+}
+.blog-paper .blog-prose pre.mermaid { color: var(--paper-muted); }
+
+/* Callouts: tintes suaves sobre el paper */
+.blog-paper .blog-prose .callout {
+  background: var(--paper-soft);
+  border-left-width: 3px;
+}
+.blog-paper .blog-prose .callout-note {
+  background: oklch(0.7 0.18 230 / 0.08);
+  border-left-color: oklch(0.55 0.2 230);
+}
+.blog-paper .blog-prose .callout-note .callout-label { color: oklch(0.42 0.2 230); }
+.blog-paper .blog-prose .callout-tip {
+  background: oklch(0.7 0.18 150 / 0.08);
+  border-left-color: oklch(0.5 0.2 150);
+}
+.blog-paper .blog-prose .callout-tip .callout-label { color: oklch(0.42 0.18 150); }
+.blog-paper .blog-prose .callout-important {
+  background: oklch(0.65 0.2 280 / 0.09);
+  border-left-color: oklch(0.5 0.22 280);
+}
+.blog-paper .blog-prose .callout-important .callout-label { color: oklch(0.4 0.22 280); }
+.blog-paper .blog-prose .callout-warning {
+  background: oklch(0.85 0.16 75 / 0.18);
+  border-left-color: oklch(0.6 0.18 75);
+}
+.blog-paper .blog-prose .callout-warning .callout-label { color: oklch(0.42 0.18 60); }
+.blog-paper .blog-prose .callout-caution {
+  background: oklch(0.7 0.2 25 / 0.08);
+  border-left-color: oklch(0.55 0.22 25);
+}
+.blog-paper .blog-prose .callout-caution .callout-label { color: oklch(0.45 0.22 25); }
+.blog-paper .blog-prose .callout-body { color: var(--paper-ink-soft); }
+.blog-paper .blog-prose .callout-body strong { color: var(--paper-ink); }
+
+/* Compare blocks: cards en blanco más blanco que el paper */
+.blog-paper .blog-prose .compare-block > * {
+  background: white;
+  border-color: var(--paper-rule);
+}
+.blog-paper .blog-prose .compare-block h2,
+.blog-paper .blog-prose .compare-block h3 { color: var(--paper-ink); }
+
+/* Pull quote: borde-left acento, texto ink, fondo soft */
+.blog-paper .blog-prose .pull-quote {
+  background: oklch(0.94 0.01 75);
+  color: var(--paper-ink);
+  border-radius: 0.75rem;
+  border-left: 3px solid var(--paper-accent);
+}
+.blog-paper .blog-prose .pull-quote::before {
+  color: oklch(0.55 0.2 280 / 0.2);
+}
+.blog-paper .blog-prose .pull-quote .quote-author { color: var(--paper-muted); }
+
+/* Tablas */
+.blog-paper .blog-prose table { border-color: var(--paper-rule); }
+.blog-paper .blog-prose th,
+.blog-paper .blog-prose td { border-color: var(--paper-rule); }
+.blog-paper .blog-prose th {
+  background: var(--paper-soft);
+  color: var(--paper-ink);
+}
+
+/* Blockquote estándar (no :::quote) */
+.blog-paper .blog-prose blockquote:not(.pull-quote) {
+  background: oklch(0.94 0.01 75);
+  color: var(--paper-ink-soft);
+  border-left-color: var(--paper-accent);
+}
+
+/* ─── Source cards (:::source) ───────────────────────────────────────────
+   Tarjeta de referencia tipo cita autoridad. Detect platform: x, github,
+   youtube, web. Border-left color por plataforma.
+*/
+.blog-paper .blog-prose .source-card {
+  margin: 1.75em 0;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: white;
+  border: 1px solid var(--paper-rule);
+  border-left-width: 3px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+  font-size: 0.9375rem;
+}
+.blog-paper .blog-prose .source-card-x { border-left-color: oklch(0.18 0.02 260); }
+.blog-paper .blog-prose .source-card-github { border-left-color: oklch(0.35 0.1 280); }
+.blog-paper .blog-prose .source-card-youtube { border-left-color: oklch(0.6 0.22 25); }
+.blog-paper .blog-prose .source-card-web { border-left-color: var(--paper-link); }
+
+.blog-paper .blog-prose .source-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  font-size: 0.8125rem;
+  color: var(--paper-muted);
+  margin-bottom: 0.6em;
+  padding-bottom: 0.6em;
+  border-bottom: 1px solid var(--paper-rule);
+}
+.blog-paper .blog-prose .source-card-header .source-platform {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: oklch(0.94 0.01 75);
+  color: var(--paper-ink);
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.blog-paper .blog-prose .source-card-header .source-author {
+  color: var(--paper-ink);
+  font-weight: 600;
+}
+.blog-paper .blog-prose .source-card-header .source-handle { color: var(--paper-muted); }
+.blog-paper .blog-prose .source-card-header .source-date {
+  margin-left: auto;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+.blog-paper .blog-prose .source-card-body {
+  color: var(--paper-ink);
+  font-style: italic;
+  line-height: 1.5;
+}
+.blog-paper .blog-prose .source-card-body > * { margin: 0; }
+.blog-paper .blog-prose .source-card-body > * + * { margin-top: 0.5em; }
+.blog-paper .blog-prose .source-card-link {
+  display: inline-block;
+  margin-top: 0.75em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--paper-link);
+  text-decoration: none;
+}
+.blog-paper .blog-prose .source-card-link:hover { color: var(--paper-link-hover); }
+
+/* ─── Paper: bleed editorial pattern ────────────────────────────────────
+   El paper en desktop es ancho (max-w-5xl). Dentro, los párrafos y headings
+   quedan en columna narrow (~48rem) centrada — readability prioritaria.
+   Pero las imágenes, mermaid, compare blocks, source cards y code blocks
+   bleeden a todo el ancho del paper. Es la técnica Stratechery /
+   Anthropic blog: prose narrow, figuras anchas, rhythm visual.
+*/
+.blog-paper-header,
+.blog-paper-byline {
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.blog-paper .blog-prose > p,
+.blog-paper .blog-prose > h1,
+.blog-paper .blog-prose > h2,
+.blog-paper .blog-prose > h3,
+.blog-paper .blog-prose > h4,
+.blog-paper .blog-prose > ul,
+.blog-paper .blog-prose > ol,
+.blog-paper .blog-prose > blockquote:not(.pull-quote),
+.blog-paper .blog-prose > hr {
+  max-width: 48rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Elementos que bleeden a todo el ancho del paper para dar rhythm visual */
+.blog-paper-cover,
+.blog-paper .blog-prose > .compare-block,
+.blog-paper .blog-prose > pre.mermaid,
+.blog-paper .blog-prose > pre.shiki,
+.blog-paper .blog-prose > pre:not(.shiki):not(.mermaid),
+.blog-paper .blog-prose > .source-card,
+.blog-paper .blog-prose > .pull-quote,
+.blog-paper .blog-prose > .callout,
+.blog-paper .blog-prose > .figure-ref,
+.blog-paper .blog-prose > figure,
+.blog-paper .blog-prose > table {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* ─── Source card con imagen (:::source --image=...) ──────────────────── */
+.blog-paper .blog-prose .source-card-image {
+  margin: 0.5em -1.25em 0.75em;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid var(--paper-rule);
+}
+.blog-paper .blog-prose .source-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 480px;
+  object-fit: cover;
+}
+
+/* ─── :::figure (imagen de referencia standalone) ─────────────────────── */
+.blog-paper .blog-prose .figure-ref {
+  margin: 2em 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--paper-rule);
+  background: white;
+}
+.blog-paper .blog-prose .figure-ref img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.blog-paper .blog-prose .figure-ref figcaption {
+  padding: 0.75em 1em 0.85em;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--paper-muted);
+  border-top: 1px solid var(--paper-rule);
+}
+.blog-paper .blog-prose .figure-ref figcaption a {
+  color: var(--paper-link);
+  font-weight: 600;
+}
+.blog-paper .blog-prose .figure-ref .figure-source {
+  display: inline-block;
+  margin-top: 0.4em;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ─── Paywall + Footer snug: cuando hay paywall en la página, el Footer
+       cancela su mt-32 normal y queda pegado al final del paywall.
+       :has() — soportado por todos los browsers modernos. */
+body:has(.paywall-locked) footer { margin-top: 0 !important; }
+
+/* ─── Paper en modo paywall: el .blog-paper aloja la zona del paywall
+       dentro y extiende hasta el footer. Quitamos el padding-bottom y
+       redondeos inferiores para que la zona galáctica del paywall fluya
+       limpia hasta el footer. */
+.blog-paper.blog-paper-with-paywall {
+  padding-bottom: 0 !important;
+  border: none !important;
+  border-radius: 1.5rem 1.5rem 0 0 !important;
+  box-shadow: none;
+  min-height: calc(100vh - 11rem);
+  display: flex;
+  flex-direction: column;
+  /* Paper se queda con su bg cream normal — la transición a galaxia la
+     hace el BlogPaywall.Root con su propia capa base (Capa 0) que cubre
+     la zona del paywall con mask top suave. Así dentro de Root NO hay
+     cambio de color (mismo bg en cliffhanger y Stage). */
+}
+/* El paywall (último child) se empuja al fondo del paper. */
+.blog-paper.blog-paper-with-paywall > .paywall-locked {
+  margin-top: auto;
+}
+/* En modo paywall, las clases internas del paper deben adaptarse al
+   gradient. La prose y la zona de cliffhanger viven en la parte cream
+   (top), donde --paper-ink sigue funcionando. La zona del paywall (parte
+   galáctica del gradient) tiene su propia paleta de texto blanco. */
+
+/* ─── Locked prose backdrop — el contenido locked se renderiza aquí,
+       detrás del paywall. El paywall encima usa backdrop-filter blur
+       para que se vea blureado pero visible.
+       Estilos básicos de prose en tono dark (no usamos .blog-prose porque
+       eso es light mode dentro del paper, y este contenido vive FUERA). */
+.locked-prose-backdrop {
+  position: relative;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 6rem;
+  color: oklch(0.8 0.01 250);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+.locked-prose-backdrop > * + * { margin-top: 1.25rem; }
+.locked-prose-backdrop p { margin-block: 0.85em; }
+.locked-prose-backdrop h1,
+.locked-prose-backdrop h2,
+.locked-prose-backdrop h3 {
+  font-weight: 700;
+  margin-block: 1.6em 0.5em;
+  letter-spacing: -0.01em;
+  color: oklch(0.9 0.005 250);
+}
+.locked-prose-backdrop h2 { font-size: 1.75rem; }
+.locked-prose-backdrop h3 { font-size: 1.35rem; }
+.locked-prose-backdrop ul,
+.locked-prose-backdrop ol { padding-left: 1.5rem; }
+.locked-prose-backdrop li { margin-block: 0.4em; }
+.locked-prose-backdrop strong { color: oklch(0.92 0.005 250); font-weight: 700; }
+.locked-prose-backdrop a { color: oklch(0.75 0.15 230); text-decoration: underline; }
+.locked-prose-backdrop blockquote {
+  border-left: 3px solid oklch(0.5 0.18 270 / 0.4);
+  padding-left: 1.25rem;
+  font-style: italic;
+  color: oklch(0.75 0.01 250);
+}
+.locked-prose-backdrop code {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.85em;
+  background: oklch(0.2 0.01 250 / 0.5);
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  color: oklch(0.85 0.05 200);
+}
+.locked-prose-backdrop pre {
+  background: oklch(0.12 0.01 250 / 0.6);
+  border: 1px solid oklch(0.3 0.01 250 / 0.4);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.85em;
+}
+.locked-prose-backdrop img {
+  border-radius: 0.75rem;
+  width: 100%;
+  height: auto;
+}
+.locked-prose-backdrop figure,
+.locked-prose-backdrop .callout,
+.locked-prose-backdrop .source-card,
+.locked-prose-backdrop .source-card-image,
+.locked-prose-backdrop .figure-ref {
+  background: oklch(0.15 0.02 260 / 0.5);
+  border: 1px solid oklch(0.3 0.02 260 / 0.4);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin-block: 1.25em;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   FOREGROUND MOTION KIT — el fondo ya respira; esto da vida al contenido.
+   Scroll reveal · titular cinético · cursor custom · botones magnéticos.
+   Todo respeta prefers-reduced-motion.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Scroll reveal (componente <Reveal>) ──────────────────────────────── */
+[data-reveal] {
+  opacity: 0;
+  will-change: opacity, transform, filter;
+  transition:
+    opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-d, 0ms),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-d, 0ms),
+    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-d, 0ms);
+}
+[data-reveal="up"]    { transform: translateY(34px); }
+[data-reveal="fade"]  { transform: none; }
+[data-reveal="scale"] { transform: scale(0.94); }
+[data-reveal="left"]  { transform: translateX(-44px); }
+[data-reveal="right"] { transform: translateX(44px); }
+[data-reveal="blur"]  { transform: translateY(20px); filter: blur(14px); }
+
+[data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+}
+
+/* ─── Titular cinético — split char-by-char ────────────────────────────── */
+.kin-line { display: inline-block; }
+.kin-word { display: inline-block; white-space: nowrap; }
+.kin-char {
+  display: inline-block;
+  transform: translateY(112%) rotate(6deg);
+  opacity: 0;
+  transition:
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) var(--kc, 0ms),
+    opacity 0.6s ease var(--kc, 0ms);
+  will-change: transform, opacity;
+}
+.kin-ready .kin-char { transform: translateY(0) rotate(0); opacity: 1; }
+
+/* Sheen de gradiente que recorre el titular en loop (acento de marca) */
+@keyframes kin-sheen {
+  0%   { background-position: -120% 0; }
+  100% { background-position: 220% 0; }
+}
+.kin-sheen {
+  position: relative;
+  background-image: linear-gradient(
+    100deg,
+    transparent 38%,
+    rgba(255, 26, 140, 0.55) 48%,
+    rgba(0, 229, 255, 0.55) 56%,
+    transparent 66%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  /* fallback al color real del texto bajo el sheen via mix-blend en capa aparte;
+     aquí lo aplicamos como overlay encima del h1 (ver hero) */
+}
+
+/* Línea/cursor de escritura que parpadea (estética terminal) */
+@keyframes kin-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+/* Eyebrow live dot */
+@keyframes ac-ping {
+  0%   { transform: scale(1);   opacity: 0.9; }
+  70%  { transform: scale(2.6); opacity: 0; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+.ac-livedot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: inherit;
+  animation: ac-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Coordenadas flotantes del hero (drift lento en loop) */
+@keyframes ac-coord-drift {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50%      { transform: translateY(-6px); opacity: 0.85; }
+}
+.ac-coord { animation: ac-coord-drift 7s ease-in-out infinite; }
+
+/* ─── Cursor custom: rombo cian + rastro de partículas (CursorFX) ───────── */
+.cfx2-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  pointer-events: none;
+  z-index: 9999;
+  background: #00e5ff;
+  box-shadow: 0 0 10px #00e5ff;
+  transform: translate(-100px, -100px) rotate(45deg);
+}
+.cfx2-trail {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Ocultar el cursor nativo solo cuando el FX está activo */
+body.cfx-on,
+body.cfx-on * { cursor: none !important; }
+
+@media (hover: none), (pointer: coarse) {
+  .cfx2-dot, .cfx2-trail { display: none !important; }
+}
+
+/* ─── Botones magnéticos / text-flip ───────────────────────────────────── */
+.mag { will-change: transform; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+.flip {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2em;
+}
+.flip-inner {
+  display: block;
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.flip:hover .flip-inner,
+.flip-host:hover .flip-inner { transform: translateY(-1.2em); }
+.flip-t, .flip-b { display: block; height: 1.2em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kin-char { transform: none !important; opacity: 1 !important; transition: none !important; }
+  .ac-livedot::after, .ac-coord { animation: none !important; }
+  .flip-inner { transition: none !important; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   NAVBAR — isla flotante de cristal con hover originales y botones distintos.
+   ════════════════════════════════════════════════════════════════════════ */
+
+.nav-shell {
+  transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease,
+    padding 0.4s ease, border-radius 0.4s ease;
+}
+
+/* Link con slide vertical: el texto sube y revela una copia en color de acento */
+.nav-slide {
+  position: relative;
+  display: inline-flex;
+  height: 1.25rem;
+  overflow: hidden;
+  line-height: 1.25rem;
+}
+.nav-slide .ns-in {
+  display: block;
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-slide:hover .ns-in { transform: translateY(-1.25rem); }
+.nav-slide .ns-t,
+.nav-slide .ns-b { display: block; height: 1.25rem; }
+/* subrayado que crece desde el centro */
+.nav-slide::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 1px;
+  width: 0;
+  background: currentColor;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0.6;
+}
+.nav-slide:hover::after { width: 100%; left: 0; }
+
+/* CTA: gradiente animado + esquinas diagonales (clip-path) + shimmer */
+.nav-cta {
+  position: relative;
+  overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px));
+  background: linear-gradient(120deg, #ff1a8c, #a855f7 58%, #00e5ff);
+  background-size: 180% 180%;
+  animation: nav-cta-grad 6s ease infinite;
+  box-shadow: 0 8px 26px -10px rgba(255, 26, 140, 0.7);
+}
+@keyframes nav-cta-grad {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.nav-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+.nav-cta:hover::after { transform: translateX(170%) skewX(-18deg); }
+
+/* Botón outline con relleno que entra desde la izquierda */
+.nav-fill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.nav-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--nf, #ff1a8c);
+  transform: translateX(-101%);
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+.nav-fill:hover::before { transform: translateX(0); }
+.nav-fill:hover { color: #0a0418; border-color: var(--nf, #ff1a8c); }
+
+/* Drawer móvil: entrada escalonada de items */
+@keyframes nav-item-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.nav-drawer-item { animation: nav-item-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes nav-drawer-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.nav-drawer { animation: nav-drawer-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-cta { animation: none; }
+  .nav-cta::after,
+  .nav-slide .ns-in,
+  .nav-slide::after,
+  .nav-fill::before { transition: none; }
+  .nav-drawer-item,
+  .nav-drawer { animation: none; }
+}
+

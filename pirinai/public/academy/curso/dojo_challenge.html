@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dojo Challenge — Animación IA Controlada: Nano Banana Pro + Kling AI 3.0 | Geniallabs Dojo</title>
+<style>
+  :root {
+    --negro: #0f0f0f; --gris-oscuro: #1a1a1a; --gris: #2a2a2a; --gris-borde: #333;
+    --blanco: #f0f0f0; --blanco-suave: #aaaaaa; --amarillo: #f5c518; --verde: #00c97a;
+    --rojo: #ff4545; --azul: #4dabf7; --morado: #cc5de8; --naranja: #ff922b;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--negro); color: var(--blanco); font-family: var(--font); line-height: 1.7; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1a0a2e 0%, #2e0a3e 50%, #1a0a2e 100%);
+    border-bottom: 2px solid var(--morado); padding: 60px 40px 40px; text-align: center;
+  }
+  .nav-back { display: inline-block; margin-bottom: 16px; color: var(--morado); text-decoration: none; font-size: 0.82rem; font-weight: 700; }
+  .hero .badge { display: inline-block; background: var(--morado); color: white; font-weight: 800; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 4px 14px; border-radius: 20px; margin-bottom: 20px; }
+  .hero h1 { font-size: 3rem; font-weight: 900; line-height: 1.1; margin-bottom: 16px; }
+  .hero h1 span { color: var(--amarillo); }
+  .hero .subtitle { color: var(--blanco-suave); font-size: 1.1rem; max-width: 650px; margin: 0 auto; }
+  .hero-deco { font-size: 4rem; margin-bottom: 20px; display: block; }
+
+  /* Layout */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 50px 0; border-bottom: 1px solid var(--gris-borde); }
+  h2 { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+  h2::after { content: ''; flex: 1; height: 1px; background: var(--gris-borde); }
+  h3 { font-size: 1rem; font-weight: 800; margin-bottom: 10px; margin-top: 20px; color: var(--blanco); }
+  p { color: var(--blanco-suave); font-size: 0.92rem; margin-bottom: 14px; }
+  strong { color: var(--blanco); }
+
+  /* Objetivo del challenge */
+  .objetivo-box {
+    background: linear-gradient(135deg, rgba(204,93,232,0.1), rgba(245,197,24,0.06));
+    border: 1px solid rgba(204,93,232,0.3); border-radius: 14px; padding: 28px; margin-bottom: 30px;
+  }
+  .objetivo-box .obj-label { font-size: 0.65rem; font-weight: 900; color: var(--morado); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+  .objetivo-box p { color: var(--blanco); font-size: 1rem; font-weight: 500; }
+
+  /* Entregables */
+  .entregables { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+  .entregable {
+    display: flex; gap: 14px; align-items: center;
+    background: var(--gris-oscuro); border: 1px solid var(--gris-borde);
+    border-radius: 10px; padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+  .entregable:hover { border-color: var(--morado); }
+  .ent-num { width: 32px; height: 32px; border-radius: 50%; background: var(--morado); color: white; font-weight: 900; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ent-info { flex: 1; }
+  .ent-titulo { font-weight: 700; font-size: 0.92rem; margin-bottom: 2px; }
+  .ent-desc { font-size: 0.78rem; color: var(--blanco-suave); }
+  .ent-badge { font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; background: rgba(204,93,232,0.15); color: var(--morado); border: 1px solid rgba(204,93,232,0.3); white-space: nowrap; }
+
+  /* Rúbrica de validación */
+  .rubrica { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
+  .rubrica-item {
+    background: var(--gris-oscuro); border-radius: 10px; padding: 16px;
+    border-left: 3px solid var(--gris-borde); transition: border-color 0.2s;
+  }
+  .rubrica-item:hover { border-left-color: var(--amarillo); }
+  .rubrica-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .rubrica-criterio { font-weight: 700; font-size: 0.9rem; }
+  .rubrica-peso { font-size: 0.7rem; font-weight: 700; color: var(--amarillo); background: rgba(245,197,24,0.1); padding: 2px 8px; border-radius: 10px; }
+  .rubrica-desc { font-size: 0.82rem; color: var(--blanco-suave); }
+  .rubrica-niveles { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  .nivel-tag { font-size: 0.68rem; padding: 3px 10px; border-radius: 20px; font-weight: 700; }
+  .nivel-tag.rojo { background: rgba(255,69,69,0.15); color: var(--rojo); border: 1px solid rgba(255,69,69,0.3); }
+  .nivel-tag.naranja { background: rgba(255,146,43,0.15); color: var(--naranja); border: 1px solid rgba(255,146,43,0.3); }
+  .nivel-tag.verde { background: rgba(0,201,122,0.15); color: var(--verde); border: 1px solid rgba(0,201,122,0.3); }
+
+  /* Resultado esperado */
+  .resultado-box {
+    background: rgba(0,201,122,0.06); border: 1px solid rgba(0,201,122,0.2);
+    border-radius: 12px; padding: 22px; margin: 16px 0;
+  }
+  .resultado-box .res-label { font-size: 0.65rem; font-weight: 900; color: var(--verde); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; }
+
+  /* Errores típicos */
+  .errores { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+  .error-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    background: rgba(255,69,69,0.06); border: 1px solid rgba(255,69,69,0.2);
+    border-radius: 8px; padding: 12px 14px;
+  }
+  .error-ico { color: var(--rojo); font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+  .error-txt { font-size: 0.86rem; color: var(--blanco-suave); }
+  .error-txt strong { color: var(--rojo); display: block; margin-bottom: 2px; }
+
+  /* Zona de entrega — UI visual (sin backend) */
+  .entrega-ui {
+    background: var(--gris-oscuro); border: 1px solid var(--gris-borde);
+    border-radius: 14px; padding: 28px; margin: 16px 0;
+  }
+  .entrega-ui .ui-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .entrega-ui .ui-title { font-size: 1.1rem; font-weight: 800; }
+  .badge-estado { font-size: 0.7rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; background: rgba(77,171,247,0.15); color: var(--azul); border: 1px solid rgba(77,171,247,0.3); }
+  .badge-estado.pendiente { background: rgba(77,171,247,0.15); color: var(--azul); border-color: rgba(77,171,247,0.3); }
+  .badge-estado.enviado { background: rgba(0,201,122,0.15); color: var(--verde); border-color: rgba(0,201,122,0.3); display: none; }
+
+  .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  @media (max-width: 600px) { .upload-grid { grid-template-columns: 1fr; } }
+  .upload-zone {
+    background: var(--gris); border: 2px dashed var(--gris-borde); border-radius: 10px;
+    padding: 20px; text-align: center; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  }
+  .upload-zone:hover { border-color: var(--morado); background: rgba(204,93,232,0.05); }
+  .upload-zone.has-file { border-color: var(--verde); border-style: solid; background: rgba(0,201,122,0.05); }
+  .upload-ico { font-size: 1.8rem; margin-bottom: 6px; }
+  .upload-label { font-size: 0.78rem; font-weight: 700; margin-bottom: 2px; }
+  .upload-hint { font-size: 0.68rem; color: var(--blanco-suave); }
+  .upload-done { font-size: 0.72rem; color: var(--verde); margin-top: 4px; display: none; }
+  input[type="file"] { display: none; }
+
+  .prompt-input-box { margin: 12px 0; }
+  .prompt-input-box label { font-size: 0.72rem; font-weight: 700; color: var(--azul); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px; }
+  .prompt-input-box textarea {
+    width: 100%; background: #0d1117; border: 1px solid #30363d; border-radius: 8px;
+    padding: 12px; color: #e6edf3; font-family: 'Consolas', monospace; font-size: 0.82rem;
+    resize: vertical; min-height: 80px; outline: none; transition: border-color 0.2s;
+  }
+  .prompt-input-box textarea:focus { border-color: var(--verde); }
+
+  .btn-enviar {
+    display: block; width: 100%; margin-top: 16px; padding: 14px;
+    background: var(--morado); color: white; font-weight: 900; font-size: 0.95rem;
+    border: none; border-radius: 10px; cursor: pointer; letter-spacing: 1px;
+    text-transform: uppercase; transition: opacity 0.2s, transform 0.1s;
+  }
+  .btn-enviar:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-enviar:active { transform: translateY(0); }
+
+  .feedback-box {
+    background: var(--gris); border: 1px solid var(--gris-borde); border-radius: 10px;
+    padding: 18px; margin-top: 16px; display: none;
+  }
+  .feedback-box .fb-label { font-size: 0.65rem; font-weight: 900; color: var(--verde); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; }
+  .feedback-box .fb-text { font-size: 0.88rem; color: var(--blanco-suave); }
+
+  /* Barra de progreso final */
+  .modulos-progress { display: flex; gap: 6px; margin: 20px 0; align-items: center; flex-wrap: wrap; }
+  .mod-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--gris); border: 2px solid var(--gris-borde); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: var(--blanco-suave); flex-shrink: 0; }
+  .mod-dot.done { background: var(--verde); border-color: var(--verde); color: var(--negro); }
+  .mod-dot.current { background: var(--amarillo); border-color: var(--amarillo); color: var(--negro); }
+  .mod-line { flex: 1; height: 2px; background: var(--gris-borde); min-width: 16px; }
+  .mod-line.done { background: var(--verde); }
+
+  footer { text-align: center; padding: 40px 24px; color: var(--blanco-suave); font-size: 0.8rem; }
+  footer strong { color: var(--amarillo); }
+  .nav-modulos { display: flex; justify-content: space-between; padding: 30px 0; }
+  .nav-modulos a { color: var(--amarillo); text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <a class="nav-back" href="index.html">← Volver al índice</a>
+  <span class="hero-deco">🥋</span>
+  <div class="badge">Dojo Challenge — Entrega Final</div>
+  <h1>Demuestra lo que <span>sabes hacer</span></h1>
+  <p class="subtitle">Has completado todos los módulos. Ahora es el momento de ejecutar y entregar. Sin atajos.</p>
+</div>
+
+<div class="container">
+
+<!-- Progreso de módulos completados -->
+<section>
+  <h2>📍 Recorrido del Curso</h2>
+  <p>Para llegar aquí deberías haber completado todos los módulos y sus checklists.</p>
+  <div class="modulos-progress">
+    <div class="mod-dot done">01</div>
+    <div class="mod-line done"></div>
+    <div class="mod-dot done">02</div>
+    <div class="mod-line done"></div>
+    <div class="mod-dot done">03</div>
+    <div class="mod-line done"></div>
+    <div class="mod-dot done">04</div>
+    <div class="mod-line done"></div>
+    <div class="mod-dot current">🥋</div>
+  </div>
+</section>
+
+<!-- Objetivo del challenge -->
+<section>
+  <h2>🎯 Objetivo</h2>
+  <div class="objetivo-box">
+    <div class="obj-label">Qué debes conseguir</div>
+    <p>Crear un personaje 3D original con estilo Pixar usando Nano Banana Pro — con hoja de personaje completa, frame inicial y frame final en dos poses distintas — y animarlo con Kling AI 3.0 produciendo un clip de 5 segundos funcional donde el movimiento sea coherente, fluido y la identidad visual del personaje se mantenga de principio a fin.</p>
+  </div>
+  <p>Este challenge no tiene trampa: o funciona o no funciona. Los criterios son objetivos. Si cumples con todos los entregables y la rúbrica, has aprendido lo que se supone que debías aprender en esta lección.</p>
+</section>
+
+<!-- Entregables -->
+<section>
+  <h2>📦 Qué debes entregar</h2>
+  <p>Entrega exactamente esto. Ni más ni menos.</p>
+  <div class="entregables">
+
+    <div class="entregable">
+      <div class="ent-num">1</div>
+      <div class="ent-info">
+        <div class="ent-titulo">Hoja de personaje</div>
+        <div class="ent-desc">Imagen generada con Nano Banana Pro que muestre al personaje en vista frontal, de tres cuartos o múltiples ángulos. Debe definir claramente su diseño: cara, colores, ropa y proporciones.</div>
+      </div>
+      <span class="ent-badge">Imagen PNG/JPG</span>
+    </div>
+
+    <div class="entregable">
+      <div class="ent-num">2</div>
+      <div class="ent-info">
+        <div class="ent-titulo">Frame inicial (Pose A)</div>
+        <div class="ent-desc">Imagen del personaje en la pose de inicio de la animación, generada con Nano Banana Pro manteniendo el mismo estilo y diseño de la hoja de personaje.</div>
+      </div>
+      <span class="ent-badge">Imagen PNG/JPG</span>
+    </div>
+
+    <div class="entregable">
+      <div class="ent-num">3</div>
+      <div class="ent-info">
+        <div class="ent-titulo">Frame final (Pose B)</div>
+        <div class="ent-desc">Imagen del personaje en la pose de llegada de la animación, visualmente diferente a la Pose A. Mismo personaje, mismo entorno, diferente postura o expresión.</div>
+      </div>
+      <span class="ent-badge">Imagen PNG/JPG</span>
+    </div>
+
+    <div class="entregable">
+      <div class="ent-num">4</div>
+      <div class="ent-info">
+        <div class="ent-titulo">Clip animado (~5 segundos)</div>
+        <div class="ent-desc">Vídeo generado con Kling AI 3.0 usando el modo Image-to-Video (o Start-End Frame). El personaje debe moverse de forma coherente entre las dos poses sin distorsiones graves de cara ni partes del cuerpo.</div>
+      </div>
+      <span class="ent-badge">Vídeo MP4</span>
+    </div>
+
+    <div class="entregable">
+      <div class="ent-num">5</div>
+      <div class="ent-info">
+        <div class="ent-titulo">Prompt(s) utilizado(s)</div>
+        <div class="ent-desc">El prompt exacto que usaste en Nano Banana Pro para generar el personaje y el prompt de movimiento que introdujiste en Kling AI 3.0, sin editar ni embellecer.</div>
+      </div>
+      <span class="ent-badge">Texto</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- Rúbrica de validación -->
+<section>
+  <h2>📐 Rúbrica de Validación</h2>
+  <p>Antes de enviar, revisa tu entrega contra estos criterios. Sé honesto.</p>
+  <div class="rubrica">
+
+    <div class="rubrica-item">
+      <div class="rubrica-header">
+        <span class="rubrica-criterio">Consistencia del personaje</span>
+        <span class="rubrica-peso">Crítico</span>
+      </div>
+      <div class="rubrica-desc">El personaje tiene el mismo diseño (cara, colores, proporciones, ropa) en la hoja de personaje, el frame inicial, el frame final y el clip.</div>
+      <div class="rubrica-niveles">
+        <span class="nivel-tag rojo">❌ Diseño diferente entre frames</span>
+        <span class="nivel-tag naranja">⚠️ Variaciones menores</span>
+        <span class="nivel-tag verde">✅ Idéntico en todos</span>
+      </div>
+    </div>
+
+    <div class="rubrica-item">
+      <div class="rubrica-header">
+        <span class="rubrica-criterio">Diferencia clara entre poses</span>
+        <span class="rubrica-peso">Importante</span>
+      </div>
+      <div class="rubrica-desc">La pose inicial y la final son visualmente distintas. El movimiento del clip tiene sentido como transición entre ellas.</div>
+      <div class="rubrica-niveles">
+        <span class="nivel-tag rojo">❌ Poses casi idénticas</span>
+        <span class="nivel-tag naranja">⚠️ Diferencia sutil</span>
+        <span class="nivel-tag verde">✅ Diferencia clara y fluida</span>
+      </div>
+    </div>
+
+    <div class="rubrica-item">
+      <div class="rubrica-header">
+        <span class="rubrica-criterio">Coherencia del fondo/entorno</span>
+        <span class="rubrica-peso">Importante</span>
+      </div>
+      <div class="rubrica-desc">El fondo es el mismo en frame inicial, frame final y clip. No hay saltos, cambios de color ni inconsistencias entre ellos.</div>
+      <div class="rubrica-niveles">
+        <span class="nivel-tag rojo">❌ Fondos distintos o incompatibles</span>
+        <span class="nivel-tag naranja">⚠️ Pequeñas diferencias</span>
+        <span class="nivel-tag verde">✅ Fondo consistente en todo</span>
+      </div>
+    </div>
+
+    <div class="rubrica-item">
+      <div class="rubrica-header">
+        <span class="rubrica-criterio">Calidad del clip generado</span>
+        <span class="rubrica-peso">Importante</span>
+      </div>
+      <div class="rubrica-desc">El clip no tiene artefactos visuales graves (morphing de cara, partes del cuerpo que desaparecen, flickering excesivo). El movimiento es fluido.</div>
+      <div class="rubrica-niveles">
+        <span class="nivel-tag rojo">❌ Artefactos graves / inutilizable</span>
+        <span class="nivel-tag naranja">⚠️ Artefactos menores tolerables</span>
+        <span class="nivel-tag verde">✅ Fluido y sin artefactos graves</span>
+      </div>
+    </div>
+
+    <div class="rubrica-item">
+      <div class="rubrica-header">
+        <span class="rubrica-criterio">Entrega completa</span>
+        <span class="rubrica-peso">Obligatorio</span>
+      </div>
+      <div class="rubrica-desc">Están todos los archivos requeridos y el prompt exacto. Sin excusas como "el clip no quedó bien".</div>
+      <div class="rubrica-niveles">
+        <span class="nivel-tag rojo">❌ Faltan entregables</span>
+        <span class="nivel-tag verde">✅ Todo entregado</span>
+      </div>
+    </div>
+
+    <!-- Criterios específicos del curso -->
+    <div class="rubrica-item">
+      <div class="rubrica-header">
+        <span class="rubrica-criterio">Estilo Pixar reconocible en Nano Banana Pro</span>
+        <span class="rubrica-peso">Crítico</span>
+      </div>
+      <div class="rubrica-desc">El personaje tiene un look 3D claramente inspirado en Pixar: ojos expresivos, proporciones ligeramente exageradas, iluminación suave y acabado volumétrico. No es fotorrealismo ni 2D plano.</div>
+      <div class="rubrica-niveles">
+        <span class="nivel-tag rojo">❌ Estilo genérico o incorrecto</span>
+        <span class="nivel-tag naranja">⚠️ Look Pixar parcial</span>
+        <span class="nivel-tag verde">✅ Claramente estilo Pixar 3D</span>
+      </div>
+    </div>
+
+    <div class="rubrica-item">
+      <div class="rubrica-header">
+        <span class="rubrica-criterio">Sin morphing grave en cara durante el clip</span>
+        <span class="rubrica-peso">Crítico</span>
+      </div>
+      <div class="rubrica-desc">La cara del personaje no se deforma, disuelve ni pierde sus rasgos en ningún fotograma del clip de Kling AI 3.0. Si hay morphing, debe ser tolerable y no romper la ilusión del personaje.</div>
+      <div class="rubrica-niveles">
+        <span class="nivel-tag rojo">❌ Cara irreconocible en algún frame</span>
+        <span class="nivel-tag naranja">⚠️ Deformación leve pero tolerable</span>
+        <span class="nivel-tag verde">✅ Cara estable y reconocible en todo el clip</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Resultado esperado -->
+<section>
+  <h2>🏆 Cómo se ve una buena entrega</h2>
+  <div class="resultado-box">
+    <div class="res-label">✅ Resultado esperado</div>
+    <p>Una entrega correcta muestra un personaje 3D estilo Pixar que es claramente reconocible en las tres imágenes y en el clip animado, con movimiento coherente de principio a fin y sin distorsiones graves de cara.</p>
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+      <li style="display:flex;gap:8px;font-size:0.88rem;color:var(--blanco-suave);"><span>→</span><span>El personaje es reconocible en la hoja de personaje, el frame inicial, el frame final y el clip: mismo diseño, misma paleta de colores, mismo entorno.</span></li>
+      <li style="display:flex;gap:8px;font-size:0.88rem;color:var(--blanco-suave);"><span>→</span><span>El clip de ~5 segundos tiene movimiento fluido — el personaje transita de la Pose A a la Pose B sin saltos bruscos, parpadeos ni partes del cuerpo que desaparezcan.</span></li>
+      <li style="display:flex;gap:8px;font-size:0.88rem;color:var(--blanco-suave);"><span>→</span><span>La cara del personaje se mantiene estable durante toda la animación: ojos, boca y rasgos permanecen en su sitio sin morphing que rompa la ilusión del personaje.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Errores típicos -->
+<section>
+  <h2>⚠️ Errores Típicos</h2>
+  <p>Los fallos que cometen el 80% de los alumnos en esta entrega.</p>
+  <div class="errores">
+    <div class="error-item">
+      <div class="error-ico">✗</div>
+      <div class="error-txt"><strong>Cambiar el prompt entre frames y perder al personaje</strong>Generar la hoja de personaje con un prompt y los frames con otro distinto. El resultado es que parecen personajes diferentes. La solución: usa siempre el mismo prompt base para Nano Banana Pro y solo cambia la descripción de la pose al final.</div>
+    </div>
+    <div class="error-item">
+      <div class="error-ico">✗</div>
+      <div class="error-txt"><strong>Frames inicial y final demasiado similares</strong>Subir dos poses casi idénticas a Kling AI 3.0. Si la diferencia entre Pose A y Pose B es mínima, Kling no tiene suficiente información para generar movimiento real — el clip saldrá estático o con vibraciones. Exagera la diferencia entre poses.</div>
+    </div>
+    <div class="error-item">
+      <div class="error-ico">✗</div>
+      <div class="error-txt"><strong>No controlar el morphing con el prompt de movimiento</strong>Dejar el campo de prompt de movimiento en Kling AI vacío o con texto genérico. El prompt de movimiento es clave para reducir artefactos: describe el movimiento específico, la velocidad y qué partes del cuerpo se mueven. Sin prompt, Kling improvisa — y suele distorsionar la cara.</div>
+    </div>
+    <div class="error-item">
+      <div class="error-ico">✗</div>
+      <div class="error-txt"><strong>Entregar el primer clip generado sin revisar</strong>El primer intento de Kling casi nunca es el definitivo. Si el clip tiene artefactos graves — cara que se disuelve, extremidades que desaparecen — debes regenerar ajustando el prompt de movimiento o cambiando ligeramente los frames de entrada. Entregar el primer resultado sin iteración es el error más común.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ZONA DE ENTREGA — UI visual (sin backend) -->
+<section>
+  <h2>📤 Enviar Entrega</h2>
+  <div class="entrega-ui">
+    <div class="ui-header">
+      <div class="ui-title">Zona de entrega</div>
+      <span class="badge-estado pendiente" id="badge-estado">⏳ Pendiente de envío</span>
+      <span class="badge-estado enviado" id="badge-enviado">✅ Entrega enviada</span>
+    </div>
+
+    <div class="upload-grid">
+      <!-- Zona 1: Hoja de personaje -->
+      <label class="upload-zone" id="zone-1" for="file-1">
+        <div class="upload-ico">🖼️</div>
+        <div class="upload-label">Hoja de personaje</div>
+        <div class="upload-hint">Imagen PNG/JPG · Diseño completo del personaje</div>
+        <div class="upload-done" id="done-1">✅ Subido</div>
+      </label>
+      <input type="file" id="file-1" accept="image/*" onchange="markUploaded('zone-1','done-1',this)">
+
+      <!-- Zona 2: Frame inicial -->
+      <label class="upload-zone" id="zone-2" for="file-2">
+        <div class="upload-ico">🖼️</div>
+        <div class="upload-label">Frame inicial (Pose A)</div>
+        <div class="upload-hint">Imagen PNG/JPG · Pose de inicio de la animación</div>
+        <div class="upload-done" id="done-2">✅ Subido</div>
+      </label>
+      <input type="file" id="file-2" accept="image/*" onchange="markUploaded('zone-2','done-2',this)">
+
+      <!-- Zona 3: Clip animado -->
+      <label class="upload-zone" id="zone-3" for="file-3">
+        <div class="upload-ico">🎬</div>
+        <div class="upload-label">Clip animado (~5s)</div>
+        <div class="upload-hint">Vídeo MP4 · Generado con Kling AI 3.0</div>
+        <div class="upload-done" id="done-3">✅ Subido</div>
+      </label>
+      <input type="file" id="file-3" accept="video/*" onchange="markUploaded('zone-3','done-3',this)">
+
+      <!-- Zona 4: Frame final -->
+      <label class="upload-zone" id="zone-4" for="file-4">
+        <div class="upload-ico">🖼️</div>
+        <div class="upload-label">Frame final (Pose B)</div>
+        <div class="upload-hint">Imagen PNG/JPG · Pose de llegada de la animación</div>
+        <div class="upload-done" id="done-4">✅ Subido</div>
+      </label>
+      <input type="file" id="file-4" accept="image/*" onchange="markUploaded('zone-4','done-4',this)">
+    </div>
+
+    <div class="prompt-input-box">
+      <label>📝 Prompt(s) exacto(s) que utilizaste</label>
+      <textarea id="prompt-input" placeholder="Pega aquí el prompt de Nano Banana Pro y el prompt de movimiento de Kling AI 3.0, uno por línea."></textarea>
+    </div>
+
+    <button class="btn-enviar" onclick="enviarEntrega()">🥋 Enviar entrega para revisión</button>
+
+    <div class="feedback-box" id="feedback-box">
+      <div class="fb-label">💬 Feedback del Dojo</div>
+      <div class="fb-text" id="feedback-text">
+        Entrega recibida. Tu trabajo será revisado y recibirás feedback en breve. Mientras tanto, revisa tú mismo la rúbrica — los mejores alumnos son los más críticos con su propio trabajo.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="nav-modulos">
+  <a href="modulo_04.html">← Módulo 04: Flujo Completo Paso a Paso</a>
+  <a href="index.html">Volver al índice del curso →</a>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  Generado por <strong>Dojo 🥋</strong> — Geniallabs Academy · Challenge del curso "Animación IA Controlada: Nano Banana Pro + Kling AI 3.0" · 30 marzo 2026
+</footer>
+
+<script>
+function markUploaded(zoneId, doneId, input) {
+  if (input.files && input.files[0]) {
+    document.getElementById(zoneId).classList.add('has-file');
+    document.getElementById(doneId).style.display = 'block';
+    checkProgress();
+  }
+}
+
+function checkProgress() {
+  const zonas = ['zone-1','zone-2','zone-3','zone-4'];
+  const done = zonas.filter(z => document.getElementById(z).classList.contains('has-file')).length;
+}
+
+function enviarEntrega() {
+  const prompt = document.getElementById('prompt-input').value.trim();
+  const zonasDone = ['zone-1','zone-2','zone-3','zone-4']
+    .filter(z => document.getElementById(z).classList.contains('has-file')).length;
+
+  if (zonasDone < 2 || !prompt) {
+    alert('Sube al menos los archivos principales y pega tu prompt antes de enviar.');
+    return;
+  }
+
+  document.getElementById('badge-estado').style.display = 'none';
+  document.getElementById('badge-enviado').style.display = 'inline-block';
+  document.getElementById('feedback-box').style.display = 'block';
+
+  document.querySelector('.btn-enviar').textContent = '✅ Entrega enviada';
+  document.querySelector('.btn-enviar').style.background = 'var(--verde)';
+  document.querySelector('.btn-enviar').disabled = true;
+}
+</script>
+</body>
+</html>
