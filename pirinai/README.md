@@ -1,5 +1,7 @@
 # Pirinai
 
+**En producción y en desarrollo activo → [pirinai.com](https://pirinai.com)**
+
 Academia de IA aplicada: sitio público con catálogo de cursos y blog, embudo de
 captación y venta con Stripe, área privada para alumnos con herramientas propias,
 y un back-office desde el que se gestiona todo.
